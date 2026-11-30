@@ -1,5 +1,15 @@
 # @rainbow-oh/yee-x
 
+## 0.7.1
+
+### Patch Changes
+
+- fix: prevent event bubbling for menu actions in App component
+- History: stop row-menu clicks from selecting the row. The per-row dropdown menu renders into a
+  portal, but its item clicks still bubbled through the React tree back to the host row's onClick,
+  so Rename/Clear/Export/Delete also fired onItemClick and opened that session (Delete even
+  reopened the deleted row). Popup content is now wrapped in an event-stopping container.
+
 ## 0.7.0
 
 ### Minor Changes
