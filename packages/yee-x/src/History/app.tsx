@@ -53,15 +53,25 @@ const App: React.FC<HistoryProps> = ({
           <Trigger
             {...triggerProps}
             popup={
-              <Menu
-                style={{ minWidth: 160, ...styles?.menu }}
-                className={classNames?.menu}
-                items={menu}
-                onClick={(info: { key: string }) => {
-                  const menuItem = menu.find((m) => String(m.key) === info.key);
-                  if (menuItem) onMenuClick?.(menuItem, item);
-                }}
-              />
+              // The popup renders into a body-level portal, but React synthetic events
+              // still bubble through the React tree back to the host row (the yee-c
+              // List item's onClick) — clicking a menu item would ALSO fire
+              // onItemClick and select the row (Delete would even reopen the deleted
+              // row). Cut the bubble here so menu actions stay menu actions.
+              <div
+                onClick={(e) => e.stopPropagation()}
+                onKeyDown={(e) => e.stopPropagation()}
+              >
+                <Menu
+                  style={{ minWidth: 160, ...styles?.menu }}
+                  className={classNames?.menu}
+                  items={menu}
+                  onClick={(info: { key: string }) => {
+                    const menuItem = menu.find((m) => String(m.key) === info.key);
+                    if (menuItem) onMenuClick?.(menuItem, item);
+                  }}
+                />
+              </div>
             }
             placement={triggerProps?.placement ?? 'bottomRight'}
           >
