@@ -1,5 +1,17 @@
 # @rainbow-oh/yee-c
 
+## 0.16.0
+
+### Minor Changes
+
+- feat(yee-c): add AutoComplete component
+
+  Wraps any input control (Input / InputNumber / Input.TextArea) with a suggestion dropdown: listing every option on focus and filtering while typing, arrow-key navigation, combobox a11y attributes, `optionRender`, `notFoundContent`, and Form.Field integration (label association, `disabled`, blur validation).
+
+  InputNumber: to support AutoComplete picks of non-numeric options (e.g. the sentinel `'All'`), non-numeric string values are displayed as-is and kept on blur while unedited; an external `value` change is applied while focused; unparseable typed text commits `null` instead of `0`.
+
+- feat: add AutoComplete component with basic and InputNumber demos
+
 ## 0.15.12
 
 ### Patch Changes
