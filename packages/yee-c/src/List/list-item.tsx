@@ -4,7 +4,16 @@ import { ListItemProps } from './interface';
 import { ListCtx } from './list';
 
 const ListItem = forwardRef<HTMLLIElement, ListItemProps>((props, ref) => {
-  const { $key, className, disabled, label, focusedKey, ...rest } = props;
+  const {
+    $key,
+    className,
+    disabled,
+    label,
+    focusedKey,
+    role,
+    'aria-label': ariaLabel,
+    ...rest
+  } = props;
 
   const { prefixCls, onClick } = useContext(ListCtx);
 
@@ -34,11 +43,12 @@ const ListItem = forwardRef<HTMLLIElement, ListItemProps>((props, ref) => {
     <li
       {...rest}
       ref={ref}
+      role={role}
       className={cls}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       tabIndex={disabled ? -1 : 0}
-      aria-label="listitem"
+      aria-label={ariaLabel ?? (role === undefined ? 'listitem' : undefined)}
     >
       {label}
     </li>

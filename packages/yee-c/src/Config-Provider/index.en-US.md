@@ -34,6 +34,7 @@ GlobalCtxType contains configuration for all components. Here are some examples:
 | --- | --- | --- |
 | alert | [AlertProps](/components/alert) | Alert component configuration |
 | anchor | [AnchorProps](/components/anchor) | Anchor component configuration |
+| autocomplete | [AutoCompleteProps](/components/auto-complete) | AutoComplete component configuration |
 | avatar | [AvatarProps](/components/avatar) | Avatar component configuration |
 | badge | [BadgeProps](/components/badge) | Badge component configuration |
 | box | [BoxProps](/components/box) | Box component configuration |

@@ -34,7 +34,10 @@ export interface InputNumberProps extends Omit<
    */
   size?: 'small' | 'default' | 'large';
   /**
-   * Controlled value（'' 视为空值，配合 formatter 不会渲染成 0）
+   * Controlled value. `''` is treated as empty and never renders as 0 with a
+   * formatter. Only when wrapped by AutoComplete can `value` hold a
+   * non-numeric string returned by `textToValue` (e.g. the sentinel `'All'`);
+   * it is displayed as-is, skipping `precision` / `formatter`
    */
   value?: number | string | null;
   /**

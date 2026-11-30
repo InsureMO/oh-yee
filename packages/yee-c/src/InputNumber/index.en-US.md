@@ -63,7 +63,7 @@ Enter a number within certain range with the mouse or keyboard.
 | Property | Type | Description | Default |
 | --- | --- | --- | --- |
 | prefixCls | `string` | Custom class name prefix | - |
-| value | `number \| string \| null` | Current value (`''` is treated as empty and never renders as 0 with a formatter) | - |
+| value | `number \| string \| null` | Current value (`''` is treated as empty and never renders as 0 with a formatter; when wrapped by AutoComplete it may hold a non-numeric string such as `'All'` via `textToValue`, displayed as-is) | - |
 | defaultValue | `number \| string \| null` | Default value | - |
 | min | `number` | Minimum value | -Infinity |
 | max | `number` | Maximum value | Infinity |

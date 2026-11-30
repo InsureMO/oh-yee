@@ -4,6 +4,8 @@ export * from './Alert';
 export { default as Alert } from './Alert';
 export * from './Anchor';
 export { default as Anchor } from './Anchor';
+export * from './AutoComplete';
+export { default as AutoComplete } from './AutoComplete';
 export * from './Avatar';
 export { default as Avatar } from './Avatar';
 export * from './Badge';

@@ -34,6 +34,7 @@ GlobalCtxType 包含所有组件的配置。以下是一些示例：
 | --- | --- | --- |
 | alert | [AlertProps](/components/alert) | Alert 组件配置 |
 | anchor | [AnchorProps](/components/anchor) | Anchor 组件配置 |
+| autocomplete | [AutoCompleteProps](/components/auto-complete) | AutoComplete 组件配置 |
 | avatar | [AvatarProps](/components/avatar) | Avatar 组件配置 |
 | badge | [BadgeProps](/components/badge) | Badge 组件配置 |
 | box | [BoxProps](/components/box) | Box 组件配置 |

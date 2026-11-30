@@ -1,13 +1,8 @@
 import clsx from 'clsx';
 import { ChevronDown, ChevronUp, X } from 'lucide-react';
-import React, {
-  forwardRef,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import React, { forwardRef, useContext, useRef, useState } from 'react';
 import { GlobalContext } from '../Config-Provider';
+import { useLayoutUpdateEffect } from '../hooks/useLayoutEffect';
 import useMergedState from '../hooks/useMergedState';
 import mergeContextToProps from '../utils/mergeContextToProps';
 import type { InputNumberProps } from './interface';
@@ -64,6 +59,13 @@ const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>(
       return Number.isNaN(n) ? null : n;
     }
 
+    /** 非数值字符串（只可能由 AutoComplete 等外部写入，无法手动输入，如哨兵值 'All'）：原样保存于 value，不参与数值解析 */
+    function isNonNumericString(
+      val: number | string | null | undefined,
+    ): boolean {
+      return typeof val === 'string' && val !== '' && Number.isNaN(Number(val));
+    }
+
     // Format value
     function formatValue(val: number | string | null | undefined): string {
       // '' 与 null/undefined 同为空值：Number('') === 0，若不拦截会被
@@ -72,9 +74,14 @@ const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>(
         val === null ||
         val === undefined ||
         val === '' ||
-        isNaN(val as number)
+        (typeof val === 'number' && Number.isNaN(val))
       )
         return '';
+
+      // 非数值字符串原样显示，跳过 precision/formatter
+      if (isNonNumericString(val)) {
+        return String(val);
+      }
 
       let formattedVal =
         precision !== undefined ? Number(val).toFixed(precision) : val;
@@ -90,12 +97,11 @@ const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>(
       formatValue(mergedValue),
     );
 
-    // Sync displayValue when mergedValue updates asynchronously (user not editing)
-    useEffect(() => {
-      if (!focused) {
-        setDisplayValue(formatValue(mergedValue));
-      }
-    }, [mergedValue, focused]);
+    // value 一旦变化即为准，聚焦中也同步（AutoComplete 选中回填、
+    // form.setFieldsValue 等）。输入的文本在失焦/回车提交前只是本地缓冲
+    useLayoutUpdateEffect(() => {
+      setDisplayValue(formatValue(mergedValue));
+    }, [mergedValue]);
 
     // Parse input value
     function parseValue(val: string): number | null {
@@ -110,6 +116,8 @@ const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>(
       } else {
         // Remove non-numeric characters (keep digits, decimal point, minus sign)
         const cleanVal = val.replace(/[^\d.-]/g, '');
+        // 全无数字时不可落回 Number('') === 0（如 'abc'）
+        if (cleanVal === '') return null;
         parsedVal = Number(cleanVal);
       }
 
@@ -144,14 +152,38 @@ const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>(
     }
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+      // 组合期间也跟随 DOM 文本（渲染值跟随组合文本，受控恢复写成同值
+      // 是 no-op，组合不会被打断）；不调用 onChange，组合结束后由
+      // blur/Enter 提交
       const inputValue = event.target.value;
       setDisplayValue(inputValue);
     };
 
+    // 各浏览器最后一次 input 事件相对 compositionend 的先后不一致，
+    // 组合结束后以 DOM 终值为准同步一次显示文本
+    const handleCompositionEnd = () => {
+      const el = inputRef.current;
+      if (el) {
+        setDisplayValue(el.value);
+      }
+    };
+
+    // 未编辑的非数值字符串（如选中回填的 'All'）失焦/回车时保持原值，
+    // 不进数值解析；用户改过文本则照常解析。手动输入仅接受数值，
+    // 无法解析的文本提交 null（清空）。'' 不在此列，同样要提交：Form 默认
+    // 只在 onChange 时校验，空框失焦时的必填提示靠的就是这次 onChange(null)
+    const keepStringOnCommit = () =>
+      isNonNumericString(mergedValue) && displayValue === String(mergedValue);
+
+    const commitDisplay = () => {
+      if (!keepStringOnCommit()) {
+        updateValue(parseValue(displayValue));
+      }
+    };
+
     const handleBlur = (event: React.FocusEvent<HTMLInputElement>) => {
       setFocused(false);
-      const parsedValue = parseValue(displayValue);
-      updateValue(parsedValue);
+      commitDisplay();
       onBlur?.(event);
     };
 
@@ -162,6 +194,8 @@ const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>(
 
     const handleStep = (type: 'up' | 'down') => {
       if (disabled || readOnly) return;
+      // 非数值字符串（如 'All'）没有基准值，步进无效果；空值从 0 起步
+      if (isNonNumericString(mergedValue)) return;
 
       const offset = type === 'up' ? step : -step;
       const currentValue = toNumber(mergedValue) ?? 0;
@@ -172,9 +206,11 @@ const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>(
     };
 
     const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+      // IME 组合期间（拼音选词）：Enter 是确认候选、方向键是选词导航，
+      // 不做提交/步进
+      if (event.nativeEvent.isComposing || event.keyCode === 229) return;
       if (event.key === 'Enter') {
-        const parsedValue = parseValue(displayValue);
-        updateValue(parsedValue);
+        commitDisplay();
         onPressEnter?.(event);
       } else if (event.key === 'ArrowUp') {
         event.preventDefault();
@@ -227,6 +263,7 @@ const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>(
           onBlur={handleBlur}
           onFocus={handleFocus}
           onKeyDown={handleKeyDown}
+          onCompositionEnd={handleCompositionEnd}
         />
       );
     };

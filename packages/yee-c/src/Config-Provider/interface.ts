@@ -1,5 +1,6 @@
 import { AlertProps } from '../Alert';
 import { AnchorProps } from '../Anchor';
+import { AutoCompleteProps } from '../AutoComplete';
 import { AvatarProps } from '../Avatar';
 import { BadgeProps } from '../Badge';
 import { BoxProps } from '../Box';
@@ -69,6 +70,7 @@ import { WatermarkProps } from '../Watermark';
 export type GlobalCtxType = {
   alert?: AlertProps;
   anchor?: AnchorProps;
+  autocomplete?: AutoCompleteProps;
   avatar?: AvatarProps;
   badge?: BadgeProps;
   box?: BoxProps;

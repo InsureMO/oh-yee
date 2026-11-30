@@ -1,0 +1,21 @@
+@cls: .yee-auto-complete;
+
+@{cls} {
+  display: inline-flex;
+  width: 100%;
+
+  &-popup {
+    // 兜底值：宿主未引入主题变量时也有可见样式。阴影由外层 trigger 的
+    // --yee-trigger-box-shadow 统一提供，与 Select 下拉一致
+    padding: var(--yee-select-popup-padding, 4px 0);
+    background-color: var(--yee-select-down-container-bg-color, #fff);
+    max-height: var(--yee-select-popup-max-height, 200px);
+    border-radius: var(--yee-radius-lg, 8px);
+    overflow: auto;
+  }
+
+  // 选项行沿用 List 的 hover / 激活 / 禁用态，行高与 Select 下拉对齐
+  &-popup &-option {
+    padding: var(--yee-select-option-padding, 4px 6px);
+  }
+}
