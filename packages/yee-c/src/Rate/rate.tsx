@@ -46,28 +46,6 @@ const Rate = React.forwardRef<HTMLUListElement, RateProps>((baseprops, ref) => {
     }
   }, [defaultValue, setMergedValue]);
 
-  useEffect(() => {
-    const ul = (componentRef as any).current;
-    if (ul) {
-      const lis = ul.querySelectorAll('li');
-      const handleKeyDown = (event: KeyboardEvent) => {
-        if (event.key === 'Enter') {
-          (event.target as HTMLElement).click();
-        }
-      };
-
-      lis.forEach((li: HTMLIFrameElement) => {
-        li.addEventListener('keydown', handleKeyDown);
-      });
-
-      return () => {
-        lis.forEach((li: HTMLIFrameElement) => {
-          li.removeEventListener('keydown', handleKeyDown);
-        });
-      };
-    }
-  }, [componentRef]);
-
   const onclick = (index: number): void => {
     if (allowClear && index + 1 === previous) {
       setMergedValue(0);

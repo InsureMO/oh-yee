@@ -139,7 +139,8 @@ const HeaderFilter = React.memo((props: any) => {
       value={searchValue}
       onChange={inputChange}
       onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
-        if (e.key === 'Enter') {
+        // IME 输入法确认候选词的 Enter 不触发搜索
+        if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
           ok('search');
         }
       }}

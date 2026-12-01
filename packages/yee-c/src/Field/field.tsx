@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import { AnimatePresence, motion } from 'motion/react';
-import React, { FC, useReducer } from 'react';
+import React, { FC, useId, useReducer } from 'react';
 import { FormStore } from '../Form/form-store';
 import useVirtualField from './hooks/useVirtualField';
 import type { FieldProps } from './interface';
@@ -48,6 +48,10 @@ const Field: FC<FieldProps> = (props) => {
     );
   };
 
+  const validate = name !== undefined ? getFieldValidate?.(name) : undefined;
+  const messageId = useId();
+  const childId = (children as React.ReactElement<any> | undefined)?.props?.id;
+
   const getControlled = (children: React.ReactElement) => {
     const childProps = (children as React.ReactElement<any>).props;
 
@@ -68,8 +72,13 @@ const Field: FC<FieldProps> = (props) => {
     const attr = {
       value: getFieldValue?.(fieldName),
       name: formName,
-      id: fieldName,
+      id: childProps.id ?? fieldName,
       disabled: mergedDisabled,
+      'aria-invalid':
+        childProps['aria-invalid'] ??
+        (validate?.status === 'error' || undefined),
+      'aria-describedby':
+        childProps['aria-describedby'] ?? (validate ? messageId : undefined),
       onChange: (value: unknown, ...rest: Array<unknown>) => {
         const callbacks = getCallbacks?.();
         let _value = value;
@@ -108,9 +117,6 @@ const Field: FC<FieldProps> = (props) => {
     return React.cloneElement(children, attr);
   };
 
-  const validate =
-    name !== undefined ? getFieldValidate?.(name) : undefined;
-
   return (
     <div
       className={clsx(
@@ -125,6 +131,7 @@ const Field: FC<FieldProps> = (props) => {
     >
       {label ? (
         <label
+          htmlFor={childId ?? (name !== undefined ? name : undefined)}
           className={clsx(
             `${prefixCls}-label`,
             {
@@ -150,6 +157,7 @@ const Field: FC<FieldProps> = (props) => {
         <AnimatePresence>
           {validate && (
             <motion.small
+              id={messageId}
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
