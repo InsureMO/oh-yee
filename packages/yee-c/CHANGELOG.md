@@ -1,5 +1,19 @@
 # @rainbow-oh/yee-c
 
+## 0.16.1
+
+### Patch Changes
+
+- fix(yee-c): accessibility association and input fixes
+  - Field: associate the label with its control via `htmlFor`, set `aria-invalid`
+    when validation fails and `aria-describedby` pointing at the validation
+    message; explicit child `id`/`aria-*` props still take precedence.
+  - Rate: remove a stale native `keydown` listener that made Enter fire the star
+    click twice (duplicate `onChange`); keyboard activation now comes solely from
+    the React handlers.
+  - Table header filter: pressing Enter while an IME composition is in progress
+    no longer triggers the search.
+
 ## 0.16.0
 
 ### Minor Changes

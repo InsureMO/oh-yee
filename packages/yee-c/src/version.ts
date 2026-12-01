@@ -4,7 +4,7 @@ declare global {
   }
 }
 
-export const version = "0.15.9";
+export const version = "0.16.1";
 
 if (typeof window !== 'undefined') {
   window.__yee_c_version__ = version;
