@@ -32,7 +32,7 @@ export interface HistoryProps {
    *  popupStyle, mouseEnterDelay). `popup` is rendered by History and
    *  cannot be overridden; use `classNames.menu` / `styles.menu` to style
    *  the dropdown menu itself. */
-  triggerProps?: TriggerProps;
+  triggerProps?: Omit<TriggerProps, 'popup' | 'children'>;
   /** Panel width @default 240 */
   width?: number | string;
   /** Key of the currently active item; rendered with the active highlight */

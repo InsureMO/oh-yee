@@ -24,7 +24,7 @@ toc: 'content'
 | ----------- | --------------------------------------------------- | ------------------------------------------------ | ------ |
 | items       | 会话条目（分组按出现顺序，相邻同 group 合并为一段） | `HistoryItem[]`                                  | -      |
 | menu        | 每行省略号下拉菜单                                  | `HistoryMenu[]`                                  | -      |
-| triggerProps | 透传给每行省略号 Trigger 的属性（popupClassName、popupStyle 等；popup 由组件内部控制，样式下拉菜单用 classNames.menu / styles.menu） | `TriggerProps`                                   | -      |
+| triggerProps | 透传给每行省略号 Trigger 的属性（popupClassName、popupStyle 等；popup 由组件内部控制，样式下拉菜单用 classNames.menu / styles.menu） | `Omit<TriggerProps, 'popup' \| 'children'>`           | -      |
 | width       | 面板宽度                                            | `number \| string`                               | `240`  |
 | activeKey   | 当前选中项 key，渲染高亮背景                        | `string \| number`                               | -      |
 | onItemClick | 点击条目回调                                        | `(item: HistoryItem) => void`                    | -      |
