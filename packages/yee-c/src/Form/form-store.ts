@@ -333,10 +333,11 @@ export class FormStore {
     }
     if (trigger) {
       mergedRules = mergedRules.filter((rule) => {
-        const t = rule.validateTrigger;
-        if (!t) {
-          return true;
-        }
+        // 规则未显式声明 validateTrigger 时视同默认 ['onChange', 'onSubmit']（与内置
+        // required 规则一致），不再匹配 onBlur 等其余触发时机——否则 Select/TreeSelect
+        // 打开下拉时根 div 被瞬时聚焦又移焦，注入的 onBlur 会在未选值时就触发校验红字。
+        // 显式声明 validateTrigger（含 'onBlur'）的规则照旧 opt-in 生效。
+        const t = rule.validateTrigger ?? ['onChange', 'onSubmit'];
         if (t === trigger || t.includes(trigger as any)) {
           return true;
         }
