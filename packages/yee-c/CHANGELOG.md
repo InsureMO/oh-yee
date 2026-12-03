@@ -1,5 +1,11 @@
 # @rainbow-oh/yee-c
 
+## 0.16.2
+
+### Patch Changes
+
+- Form 校验规则未显式声明 `validateTrigger` 时，视同默认 `['onChange', 'onSubmit']`（与内置 required 规则一致），不再响应 `onBlur`。修复 Select 打开下拉时因瞬时焦点直接弹出 required 校验红字的问题；显式声明含 `'onBlur'` 的规则不受影响，submit 全量校验不变。
+
 ## 0.16.1
 
 ### Patch Changes
