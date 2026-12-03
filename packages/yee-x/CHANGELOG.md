@@ -1,5 +1,11 @@
 # @rainbow-oh/yee-x
 
+## 0.7.2
+
+### Patch Changes
+
+- `History` 的 `triggerProps` 类型收窄为 `Omit<TriggerProps, 'popup' | 'children'>`——popup/children 由组件内部渲染（接口文档已如此声明），消费端只传 `popupClassName` 等配置项不再报 TS2739。
+
 ## 0.7.1
 
 ### Patch Changes
