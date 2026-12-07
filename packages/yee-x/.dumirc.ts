@@ -5,6 +5,9 @@ export default defineConfig({
   base: '/oh-yee/yee-x/',
   publicPath: '/oh-yee/yee-x/',
 
+  // injects yee-c's design-token css so yee-c components in demos get their CSS variables
+  plugins: ['./.dumi/plugin-theme-css.ts'],
+
   themeConfig: {
     name: 'yee-x',
     logo: 'https://github.com/insureMO.png',

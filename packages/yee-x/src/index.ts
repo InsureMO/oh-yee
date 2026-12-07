@@ -12,6 +12,8 @@ export * from './ArtifactCard';
 export { default as ArtifactCard } from './ArtifactCard';
 export * from './ApprovalCard';
 export { default as ApprovalCard } from './ApprovalCard';
+export * from './AskUserTool';
+export { default as AskUserTool } from './AskUserTool';
 export * from './Attachments';
 export { default as Attachments } from './Attachments';
 export * from './Bubble';

@@ -8,6 +8,8 @@
     "baseUrl": "./",
     "paths": {
       "@@/*": [".dumi/tmp/*"],
+      "@rainbow-oh/yee-x": ["src"],
+      "@rainbow-oh/yee-x/*": ["src/*", "*"],
       "yee-x": ["src"],
       "yee-x/*": ["src/*", "*"]
     }

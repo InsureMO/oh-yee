@@ -1,0 +1,294 @@
+@pls: .yee-ask-user-tool;
+
+@{pls} {
+  border: 1px solid var(--yee-ask-user-tool-border, rgba(5, 5, 5, 10%));
+  border-radius: 8px;
+  background: var(--yee-ask-user-tool-bg, rgba(0, 0, 0, 2%));
+  overflow: hidden;
+
+  &-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 12px 0;
+  }
+
+  &-head-icon {
+    flex: none;
+    color: var(--yee-ask-user-tool-primary, #1677ff);
+  }
+
+  &-head-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--yee-ask-user-tool-color, rgba(0, 0, 0, 88%));
+  }
+
+  &-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 6px 12px 0;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--yee-ask-user-tool-divider, rgba(5, 5, 5, 8%));
+  }
+
+  &-tab {
+    flex: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 180px;
+    padding: 4px 10px 7px;
+    margin-bottom: -1px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--yee-ask-user-tool-muted, rgba(0, 0, 0, 65%));
+    transition: color 0.2s;
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: 10px;
+      bottom: 0;
+      left: 10px;
+      height: 2px;
+      border-radius: 1px;
+      background: transparent;
+      transition: background 0.2s;
+    }
+
+    &:hover {
+      color: var(--yee-ask-user-tool-color, rgba(0, 0, 0, 88%));
+    }
+
+    &.active {
+      color: var(--yee-ask-user-tool-primary, #1677ff);
+      font-weight: 500;
+
+      &::after {
+        background: var(--yee-ask-user-tool-primary, #1677ff);
+      }
+    }
+  }
+
+  &-tab-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &-tab-check {
+    flex: none;
+    color: var(--yee-ask-user-tool-success, #52c41a);
+  }
+
+  &-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 10px 12px 12px;
+  }
+
+  // neutral on purpose: answers stay primary-tinted, the question tag must not
+  &-question-header {
+    display: inline-block;
+    width: fit-content;
+    font-size: 12px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: var(--yee-ask-user-tool-header-bg, rgba(0, 0, 0, 6%));
+    color: var(--yee-ask-user-tool-header-color, rgba(0, 0, 0, 65%));
+  }
+
+  &-question-title {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 19px;
+    color: var(--yee-ask-user-tool-color, rgba(0, 0, 0, 88%));
+    word-break: break-word;
+  }
+
+  &-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  // option cards are yee-c Radio/Checkbox wrappers carrying our class
+  .yee-ask-user-tool-option {
+    display: flex;
+    align-items: flex-start;
+    box-sizing: border-box;
+    width: 100%;
+    text-align: left;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--yee-ask-user-tool-option-border, rgba(5, 5, 5, 15%));
+    background: var(--yee-ask-user-tool-option-bg, #fff);
+    transition: border-color 0.2s, background 0.2s;
+
+    &:hover {
+      border-color: var(--yee-ask-user-tool-primary, #1677ff);
+    }
+
+    &.active {
+      border-color: var(--yee-ask-user-tool-primary, #1677ff);
+      background: var(--yee-ask-user-tool-primary-bg, rgba(22, 119, 255, 8%));
+    }
+
+    .yee-radio,
+    .yee-checkbox {
+      margin-top: 2px;
+    }
+
+    .yee-radio-label,
+    .yee-checkbox-label {
+      flex: 1;
+      min-width: 0;
+      margin-inline-start: 8px;
+    }
+  }
+
+  &-option-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 19px;
+    color: var(--yee-ask-user-tool-color, rgba(0, 0, 0, 88%));
+  }
+
+  &-option-description {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 17px;
+    color: var(--yee-ask-user-tool-muted, rgba(0, 0, 0, 45%));
+  }
+
+  &-other {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px dashed
+      var(--yee-ask-user-tool-option-border, rgba(5, 5, 5, 15%));
+    background: var(--yee-ask-user-tool-option-bg, #fff);
+    color: var(--yee-ask-user-tool-muted, rgba(0, 0, 0, 45%));
+
+    &:focus-within,
+    &.active {
+      border-style: solid;
+      border-color: var(--yee-ask-user-tool-primary, #1677ff);
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 2px 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 13px;
+      color: var(--yee-ask-user-tool-color, rgba(0, 0, 0, 88%));
+
+      &::placeholder {
+        color: var(--yee-ask-user-tool-muted, rgba(0, 0, 0, 35%));
+      }
+    }
+  }
+
+  &-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 2px;
+  }
+
+  &-submit {
+    padding: 3px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--yee-ask-user-tool-primary, #1677ff);
+    background: var(--yee-ask-user-tool-primary, #1677ff);
+    color: #fff;
+    cursor: pointer;
+    font-size: 13px;
+
+    &:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  &-answered {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+  }
+
+  &-answered-question {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    min-height: 22px;
+    font-size: 13px;
+    color: var(--yee-ask-user-tool-muted, rgba(0, 0, 0, 65%));
+  }
+
+  &-answered-title {
+    font-weight: 500;
+    color: var(--yee-ask-user-tool-color, rgba(0, 0, 0, 88%));
+  }
+
+  &-answer {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  &-answer-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    background: var(--yee-ask-user-tool-primary-bg, rgba(22, 119, 255, 10%));
+    color: var(--yee-ask-user-tool-primary, #1677ff);
+  }
+
+  &-answer-tag-free {
+    background: var(--yee-ask-user-tool-free-bg, rgba(0, 0, 0, 6%));
+    color: var(--yee-ask-user-tool-muted, rgba(0, 0, 0, 65%));
+  }
+
+  &-undo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    margin-inline-start: auto;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    cursor: pointer;
+    color: var(--yee-ask-user-tool-muted, rgba(0, 0, 0, 45%));
+
+    &:hover {
+      background: var(--yee-ask-user-tool-hover-bg, rgba(0, 0, 0, 6%));
+    }
+  }
+}

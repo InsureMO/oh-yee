@@ -1,12 +1,12 @@
 # yee-x Component Library AI Navigation
 
-> Last updated: 2026-11-20T06:35:08.304Z
+> Last updated: 2026-12-07T01:55:41.977Z
 
 ## Overview
 
 This file is a component index for the yee-x library, helping AI Agents quickly discover all available components and their documentation.
 
-- **Components**: 27
+- **Components**: 29
 - **Groups**: 12
 - **Doc format**: Markdown
 
@@ -43,6 +43,7 @@ https://github.com/insureMO/oh-yee/blob/main/packages/yee-x/src/Markdown/index.e
 | Component | Subtitle | Description | Docs |
 |-----------|----------|-------------|------|
 | ApprovalCard | ApprovalCard | An agent asks before it acts: risk badge, payload preview, a countdown that pauses on hover (expiring resolves as denied and fires `onExpire`), approval scopes (once / session / always), then a smooth morph into a one-line resolved summary with optional undo. | [Docs](https://github.com/insureMO/oh-yee/blob/main/packages/yee-x/src/ApprovalCard/index.en-US.md) |
+| AskUserTool | AskUserTool | A tool card the agent uses to collect input mid-run: each question carries a header tag, an option list (label + description) and a free-text "Other" row; single-select options render as radios (re-click to deselect), multi-select as checkboxes. Multiple questions render as horizontal tabs showing one at a time; a fresh single-select pick advances to the next tab and answered tabs get a check mark. The panel submits once every question is answered, then collapses into a per-question answer summary with optional undo. A lone single-select question answers on pick (no submit button); the Other row commits on Enter. | [Docs](https://github.com/insureMO/oh-yee/blob/main/packages/yee-x/src/AskUserTool/index.en-US.md) |
 | Citations | Citations | Source display for RAG answers: source cards / numbered chips with a hover preview of snippet and quote, click to open. The inline `Citations.Chip` links to sources through `CitationsProvider` and can be wired into a Markdown renderer. | [Docs](https://github.com/insureMO/oh-yee/blob/main/packages/yee-x/src/Citations/index.en-US.md) |
 | InlineDiff | InlineDiff | AI edits to prose shown inline: deletions struck through and additions highlighted, each change click-cycled through accept → reject → reset, with the resolved text emitted through `onResolve` after every decision; a toolbar accepts all, rejects all or resets. | [Docs](https://github.com/insureMO/oh-yee/blob/main/packages/yee-x/src/InlineDiff/index.en-US.md) |
 | MessageActions | MessageActions | The quiet action bar under an AI message: copy (turns into a check), regenerate, version switcher, like/dislike, read aloud, plus a slot for custom actions. | [Docs](https://github.com/insureMO/oh-yee/blob/main/packages/yee-x/src/MessageActions/index.en-US.md) |
@@ -59,7 +60,8 @@ https://github.com/insureMO/oh-yee/blob/main/packages/yee-x/src/Markdown/index.e
 | ModelPicker | ModelPicker | The model menu of an AI chat: the trigger shows the current model, the dropdown lists models in groups with quality/speed/cost bars that fill on hover; an extended-thinking toggle unfolds effort levels, and first-token latency plus price show at the bottom. Drop it into a `Sender` `header` panel. | [Docs](https://github.com/insureMO/oh-yee/blob/main/packages/yee-x/src/ModelPicker/index.en-US.md) |
 | PromptLibrary | PromptLibrary | Saved prompt templates with variables: the template list sits on top, the selected template's body renders inline with `{{variable}}` placeholders turned into type-in inputs, and the assembled prompt updates live below — the use button unlocks once every variable is filled. | [Docs](https://github.com/insureMO/oh-yee/blob/main/packages/yee-x/src/PromptLibrary/index.en-US.md) |
 | Sender | Sender | A chat input box component with built-in send functionality | [Docs](https://github.com/insureMO/oh-yee/blob/main/packages/yee-x/src/Sender/index.en-US.md) |
-| History | History | Chat input box with built-in send button. | [Docs](https://github.com/insureMO/oh-yee/blob/main/packages/yee-x/src/History/index.en-US.md) |
+| ArtifactCard | ArtifactCard | Card for AI-generated documents: shows the document name, file name and generate time with View / Download actions. `ArtifactCard.Group` collects multiple files in one result area with a count badge. | [Docs](https://github.com/insureMO/oh-yee/blob/main/packages/yee-x/src/ArtifactCard/index.en-US.md) |
+| History | History | Chat session history list with date grouping, active highlight and a per-row menu. | [Docs](https://github.com/insureMO/oh-yee/blob/main/packages/yee-x/src/History/index.en-US.md) |
 
 ### General
 
