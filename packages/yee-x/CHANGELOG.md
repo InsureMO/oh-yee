@@ -1,5 +1,15 @@
 # @rainbow-oh/yee-x
 
+## 0.8.0
+
+### Minor Changes
+
+- feat: add AskUserTool component for interactive user input collection
+- feat(yee-x): add AskUserTool question panel component
+  - 多问题以水平 Tabs 切换，单选新作答自动前进、已答标签打勾；选项用 Radio（可再点取消）/ Checkbox
+  - 只有一个单选问题时选中即答（无提交按钮）；Other 自由输入按 Enter 提交（IME 组合中不触发）
+  - 提交后收起为逐题答案摘要（问题灰标签、答案蓝标签），支持 onUndo 撤销复开
+
 ## 0.7.2
 
 ### Patch Changes
