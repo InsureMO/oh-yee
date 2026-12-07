@@ -13,11 +13,11 @@
   /* common size */
   --yee-popup-arrow-width: 8px;
   --yee-popup-arrow-height: 8px;
-  --yee-popup-border-radius: 4px;
+  --yee-popup-border-radius: 8px;
   --yee-popup-arrow-translate-y: 50%;
   --yee-popup-arrow-rotate: -135deg;
-  --yee-radius: 4px; /* 全局基础圆角 */
-  --yee-radius-lg: 8px; /* 全局大圆角 */
+  --yee-radius: 8px; /* 全局基础圆角 */
+  --yee-radius-lg: 12px; /* 全局大圆角 */
   --yee-popup-arrow-border-radius: 2px;
 
   /* --Alert-- */
@@ -29,7 +29,7 @@
   --yee-alert-banner-padding: 8px 12px;
   --yee-alert-padding: 7px 11px;
   --yee-alert-border-width: 1px;
-  --yee-alert-border-radius: 4px;
+  --yee-alert-border-radius: 8px;
   --yee-alert-loop-duration: 15s; /* 与 Cycle speed 默认值一致,组件内联样式优先 */
   --yee-alert-loop-delay: 0s;
   --yee-alert-loop-play: running;
@@ -121,7 +121,7 @@
   --yee-btn-padding: 4px 12px;
   --yee-btn-font-size: 14px;
   --yee-btn-line-height: 22px;
-  --yee-btn-border-radius: 4px;
+  --yee-btn-border-radius: 8px;
   --yee-btn-loading-margin-inline-end: 6px;
   --yee-btn-border-width: 1px;
   --yee-btn-solid-active-box-shadow: 0 0 4px 0;
@@ -153,7 +153,7 @@
   --yee-card-header-padding: 0 12px;
   --yee-card-header-clickable-border-radius: 4px;
   --yee-card-content-margin: 16px;
-  --yee-card-border-radius: 8px;
+  --yee-card-border-radius: 12px;
   --yee-card-padding: 16px 24px 24px;
   --yee-card-header-height: 32px;
   --yee-card-header-bottom: 16px;
@@ -225,7 +225,7 @@
 
   /* --Collapse-- */
   --yee-collapse-border-width: 1px;
-  --yee-collapse-border-radius: 4px;
+  --yee-collapse-border-radius: 8px;
   --yee-collapse-header-padding: 12px 15px;
   --yee-collapse-content-padding: 4px 15px 16px;
 
@@ -299,9 +299,10 @@
   --yee-dialog-header-margin-bottom: 12px;
   --yee-dialog-content-margin-top: 10%;
   --yee-dialog-content-padding: 24px;
-  --yee-dialog-content-border-radius: 6px;
-  --yee-dialog-content-box-shadow: var(--yee-dialog-content-box-shadow-color) 0
-    2px 40px 0;
+  --yee-dialog-content-border-radius: 12px;
+  --yee-dialog-content-box-shadow: 0 1px 3px 0
+    var(--yee-dialog-content-box-shadow-color),
+    0 12px 32px -8px var(--yee-box-shadow-color);
   --yee-dialog-close-top: 12px;
   --yee-dialog-close-right: 12px;
   --yee-dialog-footer-gap: 16px;
@@ -347,7 +348,7 @@
   --yee-float-btn-description-margin-left: 4px;
   --yee-float-btn-description-font-size: 14px;
   --yee-float-btn-description-line-height: 22px;
-  --yee-float-btn-square-border-radius: 4px;
+  --yee-float-btn-square-border-radius: 8px;
   --yee-float-btn-group-gap: 8px;
   --yee-float-btn-menu-container-max-height: 251px;
 
@@ -379,7 +380,7 @@
   --yee-input-large-height: 40px;
   --yee-input-large-padding: 4px 12px;
   --yee-input-height: 32px;
-  --yee-input-border-radius: 4px;
+  --yee-input-border-radius: 8px;
   --yee-input-padding: 2px 8px;
 
   /* --JsonViewer-- */
@@ -401,9 +402,9 @@
   /* --Menu-- */
   --yee-menu-padding-short: 4px;
   --yee-menu-item-padding: 0 12px;
-  --yee-menu-item-border-radius: 6px;
+  --yee-menu-item-border-radius: 8px;
   --yee-menu-item-icon-margin-right: 8px;
-  --yee-menu-sub-border-radius: 4px;
+  --yee-menu-sub-border-radius: 8px;
   --yee-menu-item-icon-size: 16px;
   --yee-menu-item-label-margin-inline-start: 8px;
   --yee-menu-item-switch-margin-left: 8px;
@@ -421,7 +422,7 @@
   /* --Message-- */
   --yee-message-gap: 6px;
   --yee-message-padding: 9px 12px;
-  --yee-message-border-radius: 8px;
+  --yee-message-border-radius: 12px;
   --yee-message-box-shadow: 0 8px 24px 0 var(--yee-box-shadow-color);
   --yee-message-icon-size: 20px;
   --yee-message-list-top: 24px;
@@ -433,15 +434,15 @@
   --yee-notice-min-height: 64px;
   --yee-notice-padding: 16px 20px;
   --yee-notice-margin-bottom: 16px;
-  --yee-notice-border-radius: 8px;
+  --yee-notice-border-radius: 12px;
   --yee-notice-box-shadow:
-    0 6px 16px 0 var(--yee-notice-box-shadow-color-1),
-    0 3px 6px -4px var(--yee-notice-box-shadow-color-2),
-    0 9px 28px 8px var(--yee-notice-box-shadow-color-3);
+    0 1px 2px 0 var(--yee-notice-box-shadow-color-1),
+    0 4px 12px -2px var(--yee-notice-box-shadow-color-2),
+    0 12px 28px -6px var(--yee-notice-box-shadow-color-3);
   --yee-notice-box-shadow-hover:
-    0 8px 20px 0 var(--yee-notice-box-shadow-hover-color-1),
-    0 4px 8px -4px var(--yee-notice-box-shadow-hover-color-2),
-    0 12px 32px 8px var(--yee-notice-box-shadow-hover-color-3);
+    0 2px 4px 0 var(--yee-notice-box-shadow-hover-color-1),
+    0 6px 16px -2px var(--yee-notice-box-shadow-hover-color-2),
+    0 16px 32px -6px var(--yee-notice-box-shadow-hover-color-3);
   --yee-notice-border-width: 1px;
   --yee-notice-content-gap: 12px;
   --yee-notice-icon-size: 20px;
@@ -465,7 +466,7 @@
   --yee-pagination-prev-next-padding: 4px 11px;
   --yee-pagination-item-width: 32px;
   --yee-pagination-item-border-width: 1px;
-  --yee-pagination-item-border-radius: 4px;
+  --yee-pagination-item-border-radius: 8px;
   --yee-pagination-size-change-width: 80px;
   --yee-pagination-size-changer-margin-left: 12px;
   --yee-pagination-quick-jumper-span-margin-right: 8px;
@@ -480,7 +481,7 @@
   /* --Popconfirm-- */
   --yee-popconfirm-z-index: var(--yee-z-index-tooltip);
   --yee-popconfirm-padding: 12px;
-  --yee-popconfirm-border-radius: 4px;
+  --yee-popconfirm-border-radius: 8px;
   --yee-popconfirm-box-shadow: 0 8px 24px 0 var(--yee-box-shadow-color);
   --yee-popconfirm-header-gap: 16px;
   --yee-popconfirm-header-margin-bottom: 8px;
@@ -492,7 +493,7 @@
   --yee-popover-z-index: var(--yee-z-index-tooltip);
   --yee-popover-max-width: 704px;
   --yee-popover-padding: 12px;
-  --yee-popover-border-radius: 4px;
+  --yee-popover-border-radius: 8px;
   --yee-popover-header-margin-bottom: 8px;
   --yee-popover-header-font-weight: 500;
   --yee-popover-header-font-size: 16px;
@@ -570,11 +571,11 @@
   --yee-search-padding: 4px 11px;
   --yee-search-font-size: 14px;
   --yee-search-border-width: 1px;
-  --yee-search-border-radius: 6px;
+  --yee-search-border-radius: 8px;
   --yee-search-focus-box-shadow: 0 0 0 2px var(--yee-input-focus-bs-color);
   --yee-search-small-padding: 1px 7px;
   --yee-search-small-font-size: 12px;
-  --yee-search-small-border-radius: 4px;
+  --yee-search-small-border-radius: 6px;
   --yee-search-large-padding: 7px 11px;
   --yee-search-large-font-size: 16px;
   --yee-search-large-border-radius: 8px;
@@ -595,7 +596,7 @@
   /* --Selector-- */
   --yee-selector-padding: 3px 6px;
   --yee-selector-border-width: 1px;
-  --yee-selector-border-radius: 4px;
+  --yee-selector-border-radius: 8px;
   --yee-selector-height: var(--yee-input-height);
   --yee-selector-input-font-size: 14px;
   --yee-selector-input-line-height: 22px;
@@ -667,7 +668,7 @@
   --yee-slider-tooltip-margin-bottom: 10px;
   --yee-slider-tooltip-padding: 4px 8px;
   --yee-slider-tooltip-font-size: 12px;
-  --yee-slider-tooltip-border-radius: 4px;
+  --yee-slider-tooltip-border-radius: 8px;
   --yee-slider-tooltip-arrow-border-width: 4px;
 
   /* --Spin-- */
@@ -895,7 +896,7 @@
   --yee-textarea-padding: 4px 35px 4px 11px;
   --yee-textarea-font-size: 14px;
   --yee-textarea-line-height: 22px;
-  --yee-textarea-border-radius: 4px;
+  --yee-textarea-border-radius: 8px;
   --yee-textarea-clear-top: 8px;
   --yee-textarea-clear-right: 12px;
   --yee-textarea-number-margin-top: 4px;
@@ -939,7 +940,7 @@
   /* --Tooltip-- */
   --yee-tooltip-z-index: var(--yee-z-index-tooltip);
   --yee-tooltip-padding: 8px 12px;
-  --yee-tooltip-border-radius: 4px;
+  --yee-tooltip-border-radius: 8px;
   --yee-tooltip-arrow-width: var(--yee-popup-arrow-width);
   --yee-tooltip-arrow-height: var(--yee-popup-arrow-height);
   --yee-tooltip-arrow-border-radius: 0 0 2px 0;
@@ -950,7 +951,7 @@
   --yee-tour-mask-z-index: var(--yee-z-index-mask);
   --yee-tour-content-width: 400px;
   --yee-tour-content-padding: 16px;
-  --yee-tour-content-border-radius: 8px;
+  --yee-tour-content-border-radius: 12px;
   --yee-tour-highlight-border-radius: 6px;
   --yee-tour-close-top: 12px;
   --yee-tour-close-right: 12px;
@@ -974,7 +975,7 @@
 
   /* --Trigger-- */
   --yee-trigger-z-index: var(--yee-z-index-popup);
-  --yee-trigger-border-radius: 6px;
+  --yee-trigger-border-radius: 8px;
   --yee-trigger-box-shadow: 0 8px 24px 0 var(--yee-box-shadow-color);
   --yee-trigger-arrow-margin-left: -4px;
   --yee-trigger-animation-duration: 0.2s;
@@ -1011,7 +1012,7 @@
   --yee-verification-code-item-width: 32px;
   --yee-verification-code-item-height: 32px;
   --yee-verification-code-item-border-width: 1px;
-  --yee-verification-code-item-border-radius: 4px;
+  --yee-verification-code-item-border-radius: 8px;
   --yee-verification-code-item-focus-box-shadow: 0 0 0 2px
     var(--yee-input-focus-bs-color);
 
@@ -1027,7 +1028,7 @@
   --yee-descriptions-bordered-content-padding: 12px 16px;
   --yee-descriptions-vertical-label-padding: 8px 0;
   --yee-descriptions-vertical-content-padding: 4px 0 16px;
-  --yee-descriptions-border-radius: 8px;
+  --yee-descriptions-border-radius: 12px;
   --yee-descriptions-small-font-size: 13px;
   --yee-descriptions-small-label-padding: 8px 12px 8px 0;
   --yee-descriptions-small-content-padding: 8px 0;
@@ -1044,7 +1045,7 @@
 
   /* --Transfer-- */
   --yee-transfer-list-min-width: 260px;
-  --yee-transfer-list-border-radius: 4px;
+  --yee-transfer-list-border-radius: 8px;
   --yee-transfer-list-header-height: 46px;
   --yee-transfer-list-header-padding: 11px;
   --yee-transfer-list-search-padding: 8px 11px;

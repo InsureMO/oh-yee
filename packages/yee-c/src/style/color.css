@@ -1,11 +1,11 @@
 :root {
-  --yee-color-primary: #777af2;
-  --yee-color-primary-hover: #655ee0;
-  --yee-color-primary-active: #5a54d6;
-  --yee-color-primary-border: #bbbcfb;
-  --yee-color-link: #777af2;
-  --yee-color-link-hover: #655ee0;
-  --yee-color-link-active: #5a54d6;
+  --yee-color-primary: #1a6bf5;
+  --yee-color-primary-hover: #3c81f6;
+  --yee-color-primary-active: #175ed8;
+  --yee-color-primary-border: #6a9ff8;
+  --yee-color-link: #1a6bf5;
+  --yee-color-link-hover: #3c81f6;
+  --yee-color-link-active: #175ed8;
   --yee-color-info: #31708f;
   --yee-color-info-hover: #295d78;
   --yee-color-info-active: #295d78;
@@ -27,29 +27,29 @@
   --yee-color-error-bg: #fef2f2;
   --yee-color-error-border: #fcd6d8;
   --yee-color-text: #39364e;
-  --yee-color-text-secondary: #696969;
-  --yee-color-text-description: #7c7c7c;
-  --yee-color-text-disabled: #b8b8b8;
+  --yee-color-text-secondary: #68718b;
+  --yee-color-text-description: #8d97ab;
+  --yee-color-text-disabled: #bcc3d4;
   --yee-color-text-highlight: #f58220;
-  --yee-color-text-auxiliary: #d1d1d1;
-  --yee-color-split: #e7e7e7;
-  --yee-color-border: #cbd6e2;
-  --yee-color-border-hover: #75b9f0;
-  --yee-color-border-focus: #75b9f0;
+  --yee-color-text-auxiliary: #d6dce8;
+  --yee-color-split: #eaf0f6;
+  --yee-color-border: #e4e9f4;
+  --yee-color-border-hover: #6a9ff8;
+  --yee-color-border-focus: #1a6bf5;
   --yee-color-bg-highlight: rgba(245, 130, 32, 16%);
-  --yee-color-bg-disabled: #f5f5f5;
-  --yee-color-bg-head: #f8f8f8;
-  --yee-color-bg-rail: #f5f5f5;
-  --yee-color-bg-fill: #ededed;
-  --yee-color-bg-layout: #f9f9f9;
+  --yee-color-bg-disabled: #f3f6fa;
+  --yee-color-bg-head: #f5f7fb;
+  --yee-color-bg-rail: #f3f6fa;
+  --yee-color-bg-fill: #eaeef5;
+  --yee-color-bg-layout: #f6f8fc;
   --yee-color-bg-elevated: #fff;
   --yee-color-bg-container: #fff;
   --yee-color-bg-mask-dark: rgba(0, 0, 0, 48%);
   --yee-color-bg-mask-light: rgba(255, 255, 255, 64%);
-  --yee-color-option-active: #777af2;
-  --yee-color-option-active-bg: #f5f5fe;
+  --yee-color-option-active: #1a6bf5;
+  --yee-color-option-active-bg: #edf3fe;
   --yee-color-option-hover: #39364e;
-  --yee-color-option-hover-bg: #f8f8f8;
+  --yee-color-option-hover-bg: #f3f6fb;
 
   /* 主色浅底 / 通用 hover 底 / 四级填充,映射到现有 bg token */
   --yee-color-primary-bg: var(--yee-color-option-active-bg);
@@ -57,7 +57,7 @@
   --yee-color-fill-quaternary: var(--yee-color-bg-rail);
 
   /* 全局的弹出层box-shadow */
-  --yee-box-shadow-color: rgba(15, 15, 15, 16%);
+  --yee-box-shadow-color: rgba(31, 51, 96, 10%);
 
   /* 浮层箭头阴影,默认无(主题可覆盖) */
   --yee-box-shadow-popover-arrow: none;
@@ -82,7 +82,7 @@
   --yee-close-icon-color: var(--yee-color-text-description);
   --yee-close-icon-hover-color: var(--yee-color-text);
   --yee-mask-bg-color: var(--yee-color-bg-mask-dark);
-  --yee-tab-active-border-color: #c9cafa;
+  --yee-tab-active-border-color: #97bcfa;
 
   /* --Button-- 变体级(variant):solid / filled 的文字色 */
   --yee-btn-solid-color: #fff;
@@ -340,7 +340,7 @@
   --yee-splitter-handler-drag-color: rgba(119, 122, 242, 48%);
   --yee-splitter-arrow-color: var(--yee-color-text);
   --yee-splitter-arrow-bg-color: rgba(0, 0, 0, 4%);
-  --yee-splitter-arrow-hover-color: #777af2;
+  --yee-splitter-arrow-hover-color: #1a6bf5;
   --yee-splitter-arrow-bg-hover-color: rgba(119, 122, 242, 8%);
 
   /* --Anchor-- */
@@ -678,7 +678,7 @@
   --yee-slider-dot-bg-color: var(--yee-color-bg-container);
   --yee-slider-dot-active-border-color: var(--yee-color-primary);
   --yee-slider-rail-bg-color: var(--yee-color-bg-fill);
-  --yee-slider-rail-bg-hover-color: #cbd6e2;
+  --yee-slider-rail-bg-hover-color: #e4e9f4;
   --yee-slider-handle-dragging-border-color: rgba(57, 54, 78, 16%);
   --yee-slider-mark-color: var(--yee-color-text);
   --yee-slider-mark-active-color: var(--yee-color-text);
@@ -690,7 +690,7 @@
 
   /* --Switch-- */
   --yee-switchbox-switch-color: #fff;
-  --yee-switchbox-switch-bg-color: #cbd6e2;
+  --yee-switchbox-switch-bg-color: #e4e9f4;
   --yee-switchbox-switch-border-color: var(--yee-switchbox-switch-bg-color);
   --yee-switchbox-switch-bg-hover-color: #bfbfbf;
   --yee-switchbox-switch-border-hover-color: var(
@@ -1081,7 +1081,7 @@
   --yee-dialog-confirm-warning-color: var(--yee-color-warning);
   --yee-dialog-confirm-error-color: var(--yee-color-error);
   --yee-dialog-content-bg-color: var(--yee-color-bg-elevated);
-  --yee-dialog-content-box-shadow-color: rgba(15, 15, 15, 8%);
+  --yee-dialog-content-box-shadow-color: rgba(31, 51, 96, 7%);
 
   /* --Drawer-- */
   --yee-drawer-mask-bg-color: var(--yee-color-bg-mask-dark);
@@ -1115,12 +1115,12 @@
   --yee-notice-description-color: rgba(0, 0, 0, 65%);
   --yee-notice-close-color: rgba(0, 0, 0, 45%);
   --yee-notice-close-hover-color: rgba(0, 0, 0, 75%);
-  --yee-notice-box-shadow-color-1: rgba(0, 0, 0, 8%);
-  --yee-notice-box-shadow-color-2: rgba(0, 0, 0, 12%);
-  --yee-notice-box-shadow-color-3: rgba(0, 0, 0, 5%);
-  --yee-notice-box-shadow-hover-color-1: rgba(0, 0, 0, 12%);
-  --yee-notice-box-shadow-hover-color-2: rgba(0, 0, 0, 16%);
-  --yee-notice-box-shadow-hover-color-3: rgba(0, 0, 0, 8%);
+  --yee-notice-box-shadow-color-1: rgba(31, 51, 96, 5%);
+  --yee-notice-box-shadow-color-2: rgba(31, 51, 96, 9%);
+  --yee-notice-box-shadow-color-3: rgba(31, 51, 96, 4%);
+  --yee-notice-box-shadow-hover-color-1: rgba(31, 51, 96, 7%);
+  --yee-notice-box-shadow-hover-color-2: rgba(31, 51, 96, 11%);
+  --yee-notice-box-shadow-hover-color-3: rgba(31, 51, 96, 5%);
   --yee-notice-bg-color: var(--yee-color-bg-elevated);
 
   /* --Popconfirm-- */
@@ -1142,7 +1142,7 @@
   /* --Skeleton-- */
   --yee-skeleton-bg-color: rgba(0, 0, 0, 4%);
   --yee-skeleton-border-color: transparent;
-  --yee-skeleton-bg-active-color: rgba(0, 0, 0, 8%);
+  --yee-skeleton-bg-active-color: rgba(31, 51, 96, 6%);
 
   /* --Spin-- */
   --yee-spin-default-color: var(--yee-color-primary);
