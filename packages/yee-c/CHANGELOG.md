@@ -1,5 +1,11 @@
 # @rainbow-oh/yee-c
 
+## 0.16.3
+
+### Patch Changes
+
+- style: update color and size variables for consistency and improved design
+
 ## 0.16.2
 
 ### Patch Changes
