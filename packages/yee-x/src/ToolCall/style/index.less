@@ -2,7 +2,7 @@
 @spin-kf: yee-toolcall-spin;
 
 @{pls} {
-  border: 1px solid var(--yee-toolcall-border, rgba(5, 5, 5, 10%));
+  border: 1px solid var(--yee-toolcall-border, var(--yee-color-border, #e4e9f4));
   border-radius: 8px;
   background: var(--yee-toolcall-bg, rgba(0, 0, 0, 2%));
   overflow: hidden;
@@ -65,7 +65,7 @@
     height: 22px;
     padding: 0;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     background: transparent;
     cursor: pointer;
     color: var(--yee-toolcall-status-color, rgba(0, 0, 0, 45%));
@@ -127,9 +127,9 @@
   &-pre {
     margin: 0;
     padding: 8px;
-    border-radius: 6px;
+    border-radius: 8px;
     background: var(--yee-toolcall-pre-bg, #fff);
-    border: 1px solid var(--yee-toolcall-divider, rgba(5, 5, 5, 6%));
+    border: 1px solid var(--yee-toolcall-divider, var(--yee-color-split, #eaf0f6));
     font-size: 12px;
     line-height: 18px;
     font-family: SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;

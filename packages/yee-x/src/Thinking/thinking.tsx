@@ -49,7 +49,10 @@ const Thinking = (props: ThinkingProps) => {
     locale: localeProp,
   } = props;
 
-  const locale = useMemo(() => ({ ...defaultLocale, ...localeProp }), [localeProp]);
+  const locale = useMemo(
+    () => ({ ...defaultLocale, ...localeProp }),
+    [localeProp],
+  );
 
   // ---- live timer while thinking ----
   const [elapsed, setElapsed] = useState(0);
@@ -66,7 +69,9 @@ const Thinking = (props: ThinkingProps) => {
   }, [liveTimer]);
 
   // keep the counted time after the live timer stops, unless an explicit duration arrives
-  const duration = liveTimer ? elapsed : durationProp ?? (elapsed > 0 ? elapsed : undefined);
+  const duration = liveTimer
+    ? elapsed
+    : durationProp ?? (elapsed > 0 ? elapsed : undefined);
 
   // ---- collapse ----
   const [innerCollapsed, setInnerCollapsed] = useState(defaultCollapsed);
@@ -110,7 +115,10 @@ const Thinking = (props: ThinkingProps) => {
               />
               <div className={`${prefixCls}-step-main`}>
                 <div
-                  className={clsx(`${prefixCls}-step-title`, classNames?.['step-title'])}
+                  className={clsx(
+                    `${prefixCls}-step-title`,
+                    classNames?.['step-title'],
+                  )}
                   style={styles?.['step-title']}
                 >
                   {step.title}
@@ -139,13 +147,18 @@ const Thinking = (props: ThinkingProps) => {
       className={clsx(
         prefixCls,
         `${prefixCls}-${status}`,
+        { [`${prefixCls}-collapsed`]: collapsed },
         className,
         classNames?.root,
       )}
       style={{ ...style, ...styles?.root }}
     >
       <div
-        className={clsx(`${prefixCls}-header`, collapsible && 'clickable', classNames?.header)}
+        className={clsx(
+          `${prefixCls}-header`,
+          collapsible && 'clickable',
+          classNames?.header,
+        )}
         style={styles?.header}
         onClick={collapsible ? toggleCollapsed : undefined}
       >

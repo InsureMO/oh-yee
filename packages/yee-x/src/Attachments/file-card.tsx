@@ -285,10 +285,17 @@ const FileCard: FC<FileCardProps> = (props) => {
       {renderClose()}
       {renderFileIcon({ name, status })}
       <div className={`${prefixCls}-content`}>
-        <div className={`${prefixCls}-name`}>{name}</div>
+        <div className={`${prefixCls}-name`} title={name}>
+          {name}
+        </div>
         {size && <div className={`${prefixCls}-size`}>{getFileSize(size)}</div>}
         {description && (
-          <div className={`${prefixCls}-desc`}>{description}</div>
+          <div
+            className={`${prefixCls}-desc`}
+            title={typeof description === 'string' ? description : undefined}
+          >
+            {description}
+          </div>
         )}
       </div>
     </div>

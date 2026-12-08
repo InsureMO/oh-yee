@@ -2,7 +2,7 @@
 @risk-high: #ff4d4f;
 
 @{pls} {
-  border: 1px solid var(--yee-approval-card-border, rgba(5, 5, 5, 10%));
+  border: 1px solid var(--yee-approval-card-border, var(--yee-color-border, #e4e9f4));
   border-radius: 8px;
   background: var(--yee-approval-card-bg, rgba(0, 0, 0, 2%));
   overflow: hidden;
@@ -18,9 +18,9 @@
     flex: none;
     font-size: 12px;
     padding: 1px 8px;
-    border-radius: 10px;
+    border-radius: 12px;
     background: var(--yee-approval-card-agent-bg, rgba(22, 119, 255, 10%));
-    color: var(--yee-approval-card-primary, #1677ff);
+    color: var(--yee-approval-card-primary, var(--yee-color-primary, #1a6bf5));
   }
 
   &-title {
@@ -38,7 +38,7 @@
     flex: none;
     font-size: 12px;
     padding: 1px 8px;
-    border-radius: 10px;
+    border-radius: 12px;
     background: var(--yee-approval-card-risk-medium-bg, rgba(250, 173, 20, 15%));
     color: var(--yee-approval-card-risk-medium, #faad14);
   }
@@ -79,8 +79,8 @@
   &-preview {
     margin: 8px 12px 0;
     padding: 8px;
-    border: 1px solid var(--yee-approval-card-divider, rgba(5, 5, 5, 6%));
-    border-radius: 6px;
+    border: 1px solid var(--yee-approval-card-divider, var(--yee-color-split, #eaf0f6));
+    border-radius: 8px;
     background: var(--yee-approval-card-preview-bg, #fff);
     font-size: 12px;
     line-height: 18px;
@@ -101,15 +101,15 @@
   &-scope {
     padding: 2px 10px;
     border-radius: 12px;
-    border: 1px solid var(--yee-approval-card-border, rgba(5, 5, 5, 15%));
+    border: 1px solid var(--yee-approval-card-border, var(--yee-color-border, #e4e9f4));
     background: transparent;
     cursor: pointer;
     font-size: 12px;
     color: var(--yee-approval-card-muted, rgba(0, 0, 0, 65%));
 
     &.active {
-      border-color: var(--yee-approval-card-primary, #1677ff);
-      color: var(--yee-approval-card-primary, #1677ff);
+      border-color: var(--yee-approval-card-primary, var(--yee-color-primary, #1a6bf5));
+      color: var(--yee-approval-card-primary, var(--yee-color-primary, #1a6bf5));
       background: var(--yee-approval-card-primary-bg, rgba(22, 119, 255, 8%));
     }
   }
@@ -123,8 +123,8 @@
 
   &-btn {
     padding: 3px 16px;
-    border-radius: 6px;
-    border: 1px solid var(--yee-approval-card-border, rgba(5, 5, 5, 15%));
+    border-radius: 8px;
+    border: 1px solid var(--yee-approval-card-border, var(--yee-color-border, #e4e9f4));
     background: var(--yee-approval-card-bg, #fff);
     cursor: pointer;
     font-size: 13px;
@@ -132,8 +132,8 @@
   }
 
   &-btn-approve {
-    background: var(--yee-approval-card-primary, #1677ff);
-    border-color: var(--yee-approval-card-primary, #1677ff);
+    background: var(--yee-approval-card-primary, var(--yee-color-primary, #1a6bf5));
+    border-color: var(--yee-approval-card-primary, var(--yee-color-primary, #1a6bf5));
     color: #fff;
 
     &:hover {
@@ -190,7 +190,7 @@
     padding: 0;
     margin-inline-start: auto;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     background: transparent;
     cursor: pointer;
     color: var(--yee-approval-card-muted, rgba(0, 0, 0, 45%));

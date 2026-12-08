@@ -22,7 +22,7 @@
     min-width: 150px;
     max-width: 220px;
     padding: 6px 10px;
-    border: 1px solid var(--yee-citations-border, rgba(5, 5, 5, 12%));
+    border: 1px solid var(--yee-citations-border, var(--yee-color-border, #e4e9f4));
     border-radius: 8px;
     background: var(--yee-citations-bg, #fff);
     text-decoration: none;
@@ -30,7 +30,7 @@
     transition: border-color 0.2s, box-shadow 0.2s;
 
     &:hover {
-      border-color: var(--yee-citations-border-hover, rgba(5, 5, 5, 30%));
+      border-color: var(--yee-citations-border-hover, var(--yee-color-border-hover, #6a9ff8));
       box-shadow: 0 1px 4px rgba(0, 0, 0, 8%);
     }
   }
@@ -80,8 +80,8 @@
     min-width: 18px;
     height: 18px;
     padding: 0 5px;
-    border: 1px solid var(--yee-citations-border, rgba(5, 5, 5, 12%));
-    border-radius: 9px;
+    border: 1px solid var(--yee-citations-border, var(--yee-color-border, #e4e9f4));
+    border-radius: 8px;
     background: var(--yee-citations-bg, #fff);
     font-size: 11px;
     line-height: 1;
@@ -92,7 +92,7 @@
     transition: border-color 0.2s, background-color 0.2s;
 
     &:hover {
-      border-color: var(--yee-citations-border-hover, rgba(5, 5, 5, 30%));
+      border-color: var(--yee-citations-border-hover, var(--yee-color-border-hover, #6a9ff8));
       background: var(--yee-citations-chip-hover-bg, rgba(0, 0, 0, 4%));
     }
   }
@@ -102,7 +102,7 @@
     padding: 0 8px;
     height: 18px;
     border: none;
-    border-radius: 9px;
+    border-radius: 8px;
     background: var(--yee-citations-chip-hover-bg, rgba(0, 0, 0, 4%));
     font-size: 11px;
     color: var(--yee-citations-label-color, rgba(0, 0, 0, 45%));
@@ -140,7 +140,7 @@
   &-preview-quote {
     margin: 6px 0 0;
     padding: 6px 10px;
-    border-inline-start: 3px solid var(--yee-citations-quote-bar, #1677ff);
+    border-inline-start: 3px solid var(--yee-citations-quote-bar, var(--yee-color-primary, #1a6bf5));
     background: var(--yee-citations-quote-bg, rgba(22, 119, 255, 6%));
     border-radius: 4px;
     line-height: 18px;
@@ -156,7 +156,7 @@
   height: 16px;
   padding: 0 4px;
   margin: 0 1px;
-  border: 1px solid var(--yee-citations-border, rgba(5, 5, 5, 12%));
+  border: 1px solid var(--yee-citations-border, var(--yee-color-border, #e4e9f4));
   border-radius: 8px;
   background: var(--yee-citations-bg, #fff);
   font-size: 11px;
@@ -169,7 +169,7 @@
   transition: border-color 0.2s, background-color 0.2s;
 
   &:hover {
-    border-color: var(--yee-citations-border-hover, rgba(5, 5, 5, 30%));
+    border-color: var(--yee-citations-border-hover, var(--yee-color-border-hover, #6a9ff8));
     background: var(--yee-citations-chip-hover-bg, rgba(0, 0, 0, 4%));
   }
 }

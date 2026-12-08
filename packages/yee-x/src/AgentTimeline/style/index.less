@@ -35,7 +35,7 @@
   }
 
   &-event-running &-event-rail {
-    color: var(--yee-agent-timeline-primary, #1677ff);
+    color: var(--yee-agent-timeline-primary, var(--yee-color-primary, #1a6bf5));
   }
 
   &-event-status {
@@ -50,7 +50,7 @@
     border-radius: 50%;
     background: var(--yee-agent-timeline-badge-bg, #fff);
     color: var(--yee-agent-timeline-muted, rgba(0, 0, 0, 45%));
-    border: 1px solid var(--yee-agent-timeline-divider, rgba(5, 5, 5, 10%));
+    border: 1px solid var(--yee-agent-timeline-divider, var(--yee-color-split, #eaf0f6));
   }
 
   &-event-success &-event-status {
@@ -62,7 +62,7 @@
   }
 
   &-event-running &-event-status {
-    color: var(--yee-agent-timeline-primary, #1677ff);
+    color: var(--yee-agent-timeline-primary, var(--yee-color-primary, #1a6bf5));
   }
 
   &-event-main {
@@ -83,9 +83,9 @@
     flex: none;
     font-size: 12px;
     padding: 0 8px;
-    border-radius: 10px;
+    border-radius: 12px;
     background: var(--yee-agent-timeline-agent-bg, rgba(22, 119, 255, 10%));
-    color: var(--yee-agent-timeline-primary, #1677ff);
+    color: var(--yee-agent-timeline-primary, var(--yee-color-primary, #1a6bf5));
   }
 
   &-event-title {
@@ -115,7 +115,7 @@
     gap: 3px;
     padding: 0 6px;
     border: none;
-    border-radius: 10px;
+    border-radius: 12px;
     background: transparent;
     cursor: pointer;
     font-size: 12px;
@@ -146,7 +146,7 @@
     margin-top: 2px;
     padding-left: 12px;
     margin-left: 10px;
-    border-left: 2px solid var(--yee-agent-timeline-divider, rgba(5, 5, 5, 8%));
+    border-left: 2px solid var(--yee-agent-timeline-divider, var(--yee-color-split, #eaf0f6));
   }
 
   &-spin {

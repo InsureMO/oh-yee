@@ -201,7 +201,7 @@ export interface AnswerNodeData extends WorkflowNodeData {
 export const answerNode: WorkflowNodeTypeDef<AnswerNodeData> = {
   title: '直接回复',
   category: '基础',
-  color: '#777af2',
+  color: 'var(--yee-color-primary, #1a6bf5)',
   icon: <MessageSquare size={14} />,
   defaultData: () => ({ answer: '', variables: [] }),
   outputs: [],

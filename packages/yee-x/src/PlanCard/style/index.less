@@ -2,7 +2,7 @@
 @spin-kf: yee-plan-card-spin;
 
 @{pls} {
-  border: 1px solid var(--yee-plan-card-border, rgba(5, 5, 5, 10%));
+  border: 1px solid var(--yee-plan-card-border, var(--yee-color-border, #e4e9f4));
   border-radius: 8px;
   background: var(--yee-plan-card-bg, rgba(0, 0, 0, 2%));
   overflow: hidden;
@@ -45,7 +45,7 @@
     align-items: flex-start;
     gap: 8px;
     padding: 6px;
-    border-radius: 6px;
+    border-radius: 8px;
     font-size: 13px;
     line-height: 20px;
 
@@ -54,7 +54,7 @@
     }
 
     &.drag-over {
-      box-shadow: inset 0 2px 0 var(--yee-plan-card-primary, #1677ff);
+      box-shadow: inset 0 2px 0 var(--yee-plan-card-primary, var(--yee-color-primary, #1a6bf5));
     }
   }
 
@@ -66,7 +66,7 @@
     min-width: 20px;
     height: 20px;
     margin-top: 0;
-    border-radius: 10px;
+    border-radius: 12px;
     font-size: 12px;
     color: var(--yee-plan-card-muted, rgba(0, 0, 0, 45%));
     background: var(--yee-plan-card-index-bg, rgba(0, 0, 0, 6%));
@@ -85,8 +85,8 @@
   }
 
   &-step-input {
-    border: 1px solid var(--yee-plan-card-primary, #1677ff);
-    border-radius: 4px;
+    border: 1px solid var(--yee-plan-card-primary, var(--yee-color-primary, #1a6bf5));
+    border-radius: 8px;
     padding: 0 6px;
     height: 24px;
     font-size: 13px;
@@ -118,7 +118,7 @@
     height: 22px;
     padding: 0;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     background: transparent;
     cursor: pointer;
     color: var(--yee-plan-card-muted, rgba(0, 0, 0, 45%));
@@ -166,7 +166,7 @@
   }
 
   &-step-running &-step-index {
-    color: var(--yee-plan-card-primary, #1677ff);
+    color: var(--yee-plan-card-primary, var(--yee-color-primary, #1a6bf5));
     background: var(--yee-plan-card-primary-bg, rgba(22, 119, 255, 12%));
   }
 
@@ -182,7 +182,7 @@
     gap: 4px;
     padding: 6px;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
     background: transparent;
     cursor: pointer;
     font-size: 13px;
@@ -199,27 +199,27 @@
     justify-content: flex-end;
     gap: 8px;
     padding: 8px 12px;
-    border-top: 1px solid var(--yee-plan-card-divider, rgba(5, 5, 5, 6%));
+    border-top: 1px solid var(--yee-plan-card-divider, var(--yee-color-split, #eaf0f6));
   }
 
   &-btn {
     padding: 3px 14px;
-    border-radius: 6px;
-    border: 1px solid var(--yee-plan-card-border, rgba(5, 5, 5, 15%));
+    border-radius: 8px;
+    border: 1px solid var(--yee-plan-card-border, var(--yee-color-border, #e4e9f4));
     background: var(--yee-plan-card-bg, #fff);
     cursor: pointer;
     font-size: 13px;
     color: var(--yee-plan-card-color, rgba(0, 0, 0, 88%));
 
     &:hover {
-      border-color: var(--yee-plan-card-primary, #1677ff);
-      color: var(--yee-plan-card-primary, #1677ff);
+      border-color: var(--yee-plan-card-primary, var(--yee-color-primary, #1a6bf5));
+      color: var(--yee-plan-card-primary, var(--yee-color-primary, #1a6bf5));
     }
   }
 
   &-btn-primary {
-    background: var(--yee-plan-card-primary, #1677ff);
-    border-color: var(--yee-plan-card-primary, #1677ff);
+    background: var(--yee-plan-card-primary, var(--yee-color-primary, #1a6bf5));
+    border-color: var(--yee-plan-card-primary, var(--yee-color-primary, #1a6bf5));
     color: #fff;
 
     &:hover {

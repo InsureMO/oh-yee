@@ -51,7 +51,7 @@ export const AIRenderer: React.FC<AIRendererProps> = ({
           key={componentId}
           style={{
             padding: '8px',
-            border: '1px dashed #ccc',
+            border: '1px dashed var(--yee-color-border, #e4e9f4)',
             borderRadius: '4px',
             color: '#999',
           }}

@@ -1,14 +1,14 @@
 @wls: .yee-workflow;
 
 @{wls} {
-  --yee-workflow-node-accent: var(--yee-primary-color, #777af2);
-  --yee-workflow-border: var(--yee-border-color, #cbd6e2);
-  --yee-workflow-split: var(--yee-color-split, #e7e7e7);
+  --yee-workflow-node-accent: var(--yee-primary-color, #1a6bf5);
+  --yee-workflow-border: var(--yee-border-color, #e4e9f4);
+  --yee-workflow-split: var(--yee-color-split, #eaf0f6);
   --yee-workflow-bg: var(--yee-color-bg-container, #fff);
-  --yee-workflow-bg-rail: var(--yee-color-bg-rail, #f5f5f5);
+  --yee-workflow-bg-rail: var(--yee-color-bg-rail, #f3f6fa);
   --yee-workflow-text: var(--yee-text-color, #39364e);
-  --yee-workflow-text-secondary: var(--yee-text-color-secondary, #696969);
-  --yee-workflow-radius: 6px;
+  --yee-workflow-text-secondary: var(--yee-text-color-secondary, #68718b);
+  --yee-workflow-radius: 8px;
 
   display: flex;
   flex-direction: column;
@@ -116,7 +116,7 @@
       align-items: center;
       padding: 6px 8px;
       border: 1px solid transparent;
-      border-radius: 4px;
+      border-radius: 8px;
       cursor: grab;
       transition: background 0.2s, border-color 0.2s;
 
@@ -166,7 +166,7 @@
     }
 
     .yee-workflow-edge-active .react-flow__edge-path {
-      stroke: var(--yee-primary-color, #777af2);
+      stroke: var(--yee-primary-color, #1a6bf5);
       stroke-width: 2;
     }
 
@@ -178,7 +178,7 @@
     }
 
     .react-flow__handle-connecting {
-      background: var(--yee-primary-color, #777af2);
+      background: var(--yee-primary-color, #1a6bf5);
     }
   }
 
@@ -280,9 +280,9 @@
       display: inline-block;
       margin-bottom: 4px;
       padding: 1px 6px;
-      border-radius: 10px;
+      border-radius: 12px;
       color: var(--yee-workflow-node-accent);
-      background: var(--yee-color-bg-rail, #f5f5f5);
+      background: var(--yee-color-bg-rail, #f3f6fa);
       font-size: 11px;
     }
 
@@ -313,8 +313,8 @@
     }
 
     &-selected {
-      border-color: var(--yee-primary-color, #777af2);
-      box-shadow: 0 0 0 2px var(--yee-primary-color-border, #bbbcfb);
+      border-color: var(--yee-primary-color, #1a6bf5);
+      box-shadow: 0 0 0 2px var(--yee-primary-color-border, #6a9ff8);
     }
 
     &-invalid {
@@ -322,10 +322,10 @@
     }
 
     &-running {
-      border-color: var(--yee-primary-color, #777af2);
+      border-color: var(--yee-primary-color, #1a6bf5);
 
       @{wls}-node-status {
-        color: var(--yee-primary-color, #777af2);
+        color: var(--yee-primary-color, #1a6bf5);
       }
     }
 
@@ -408,7 +408,7 @@
 
     &-error {
       padding: 6px 8px;
-      border-radius: 4px;
+      border-radius: 8px;
       color: var(--yee-error-color, #f2545b);
       background: var(--yee-error-color-bg, #fef2f2);
       line-height: 1.5;
@@ -421,7 +421,7 @@
     max-height: 220px;
     margin: 0;
     padding: 8px;
-    border-radius: 4px;
+    border-radius: 8px;
     background: var(--yee-workflow-bg-rail);
     font-size: 11px;
     line-height: 1.5;
@@ -439,7 +439,7 @@
     align-items: center;
     justify-content: space-between;
     margin-bottom: 4px;
-    color: var(--yee-text-color-secondary, #696969);
+    color: var(--yee-text-color-secondary, #68718b);
     font-size: 12px;
   }
 
@@ -463,7 +463,7 @@
     align-items: center;
     justify-content: space-between;
     margin-bottom: 4px;
-    color: var(--yee-text-color-secondary, #696969);
+    color: var(--yee-text-color-secondary, #68718b);
     font-size: 12px;
   }
 
@@ -471,8 +471,8 @@
     position: relative;
     margin-bottom: 8px;
     padding: 8px 8px 0;
-    border: 1px solid var(--yee-color-split, #e7e7e7);
-    border-radius: 4px;
+    border: 1px solid var(--yee-color-split, #eaf0f6);
+    border-radius: 8px;
 
     &-remove {
       position: absolute;
@@ -483,8 +483,8 @@
 
   &-empty {
     padding: 8px;
-    border: 1px dashed var(--yee-color-split, #e7e7e7);
-    border-radius: 4px;
+    border: 1px dashed var(--yee-color-split, #eaf0f6);
+    border-radius: 8px;
     color: var(--yee-text-color-disabled, #bfbfbf);
     text-align: center;
     font-size: 12px;

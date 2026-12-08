@@ -9,7 +9,7 @@
     align-items: center;
     gap: 6px;
     padding: 4px 10px;
-    border: 1px solid var(--yee-model-picker-border, rgba(5, 5, 5, 15%));
+    border: 1px solid var(--yee-model-picker-border, var(--yee-color-border, #e4e9f4));
     border-radius: 8px;
     background: var(--yee-model-picker-trigger-bg, #fff);
     cursor: pointer;
@@ -17,7 +17,7 @@
     color: var(--yee-model-picker-color, rgba(0, 0, 0, 88%));
 
     &:hover:not(:disabled) {
-      border-color: var(--yee-model-picker-primary, #1677ff);
+      border-color: var(--yee-model-picker-primary, var(--yee-color-primary, #1a6bf5));
     }
 
     &:disabled {
@@ -58,7 +58,7 @@
     width: 100%;
     padding: 7px 10px;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
     background: transparent;
     cursor: pointer;
     text-align: start;
@@ -97,7 +97,7 @@
   }
 
   &-thinking-badge {
-    color: var(--yee-model-picker-primary, #1677ff);
+    color: var(--yee-model-picker-primary, var(--yee-color-primary, #1a6bf5));
     flex: none;
   }
 
@@ -111,7 +111,7 @@
 
   &-item-check {
     flex: none;
-    color: var(--yee-model-picker-primary, #1677ff);
+    color: var(--yee-model-picker-primary, var(--yee-color-primary, #1a6bf5));
   }
 
   &-metrics {
@@ -152,7 +152,7 @@
     height: 100%;
     width: 0;
     border-radius: 2px;
-    background: var(--yee-model-picker-primary, #1677ff);
+    background: var(--yee-model-picker-primary, var(--yee-color-primary, #1a6bf5));
     transition: width 0.3s ease-out;
   }
 
@@ -161,7 +161,7 @@
   }
 
   &-menu-footer {
-    border-top: 1px solid var(--yee-model-picker-divider, rgba(5, 5, 5, 6%));
+    border-top: 1px solid var(--yee-model-picker-divider, var(--yee-color-split, #eaf0f6));
     margin-top: 6px;
     padding: 8px 10px 4px;
   }
@@ -186,7 +186,7 @@
     padding: 0;
 
     &.on {
-      background: var(--yee-model-picker-primary, #1677ff);
+      background: var(--yee-model-picker-primary, var(--yee-color-primary, #1a6bf5));
     }
   }
 
@@ -232,7 +232,7 @@
     color: var(--yee-model-picker-muted, rgba(0, 0, 0, 65%));
 
     &.active {
-      background: var(--yee-model-picker-primary, #1677ff);
+      background: var(--yee-model-picker-primary, var(--yee-color-primary, #1a6bf5));
       color: #fff;
     }
   }

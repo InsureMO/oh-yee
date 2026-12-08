@@ -5,7 +5,7 @@
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  border: 1px solid var(--yee-artifact-card-border, rgba(5, 5, 5, 10%));
+  border: 1px solid var(--yee-artifact-card-border, var(--yee-color-border, #e4e9f4));
   border-radius: 8px;
   background: var(--yee-artifact-card-bg, #fff);
 
@@ -17,7 +17,7 @@
     cursor: pointer;
 
     &:hover {
-      border-color: var(--yee-artifact-card-hover-border, rgba(5, 5, 5, 20%));
+      border-color: var(--yee-artifact-card-hover-border, var(--yee-color-border-hover, #6a9ff8));
     }
   }
 
@@ -75,7 +75,7 @@
     align-items: center;
     gap: 4px;
     padding: 4px 8px;
-    border-radius: 6px;
+    border-radius: 8px;
     font-size: 13px;
     color: var(--yee-artifact-card-action-color, rgba(0, 0, 0, 65%));
     cursor: pointer;
@@ -88,7 +88,7 @@
   }
 
   &-group {
-    border: 1px solid var(--yee-artifact-card-border, rgba(5, 5, 5, 10%));
+    border: 1px solid var(--yee-artifact-card-border, var(--yee-color-border, #e4e9f4));
     border-radius: 8px;
     background: var(--yee-artifact-card-bg, #fff);
     padding: 12px;
@@ -110,7 +110,7 @@
     min-width: 18px;
     height: 18px;
     padding: 0 5px;
-    border-radius: 9px;
+    border-radius: 8px;
     background: var(--yee-artifact-card-count-bg, rgba(0, 0, 0, 6%));
     color: var(--yee-artifact-card-count-color, rgba(0, 0, 0, 65%));
     font-size: 12px;
@@ -124,6 +124,6 @@
   }
 
   &-group-list @{ac} {
-    border: 1px solid var(--yee-artifact-card-border, rgba(5, 5, 5, 10%));
+    border: 1px solid var(--yee-artifact-card-border, var(--yee-color-border, #e4e9f4));
   }
 }

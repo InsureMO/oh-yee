@@ -37,7 +37,7 @@ const randomId = () => Math.random().toString(36).slice(2, 10);
 export const llmNode: WorkflowNodeTypeDef<LLMNodeData> = {
   title: 'LLM',
   category: 'AI',
-  color: '#777af2',
+  color: 'var(--yee-color-primary, #1a6bf5)',
   icon: <Sparkles size={14} />,
   defaultData: () => ({
     model: {
@@ -268,7 +268,7 @@ export interface AgentNodeData extends WorkflowNodeData {
 export const agentNode: WorkflowNodeTypeDef<AgentNodeData> = {
   title: 'Agent',
   category: 'AI',
-  color: '#8b5cf6',
+  color: '#6a9ff8',
   icon: <Bot size={14} />,
   creatable: false,
   outputs: ['text', 'files', 'json'],

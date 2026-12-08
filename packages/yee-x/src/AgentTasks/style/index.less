@@ -1,7 +1,7 @@
 @pls: .yee-agent-tasks;
 
 @{pls} {
-  border: 1px solid var(--yee-agent-tasks-border, rgba(5, 5, 5, 10%));
+  border: 1px solid var(--yee-agent-tasks-border, var(--yee-color-border, #e4e9f4));
   border-radius: 8px;
   background: var(--yee-agent-tasks-bg, rgba(0, 0, 0, 2%));
   overflow: hidden;
@@ -10,7 +10,7 @@
     display: flex;
     gap: 4px;
     padding: 8px 10px;
-    border-bottom: 1px solid var(--yee-agent-tasks-divider, rgba(5, 5, 5, 6%));
+    border-bottom: 1px solid var(--yee-agent-tasks-divider, var(--yee-color-split, #eaf0f6));
     overflow-x: auto;
   }
 
@@ -33,7 +33,7 @@
 
     &.active {
       background: var(--yee-agent-tasks-tab-active-bg, rgba(22, 119, 255, 10%));
-      color: var(--yee-agent-tasks-primary, #1677ff);
+      color: var(--yee-agent-tasks-primary, var(--yee-color-primary, #1a6bf5));
     }
   }
 
@@ -50,7 +50,7 @@
 
   &-item {
     padding: 0 10px;
-    border-bottom: 1px solid var(--yee-agent-tasks-divider, rgba(5, 5, 5, 6%));
+    border-bottom: 1px solid var(--yee-agent-tasks-divider, var(--yee-color-split, #eaf0f6));
 
     &:last-child {
       border-bottom: none;
@@ -77,7 +77,7 @@
 
     // the status modifier lands on the SAME element, so these must be compound selectors
     &.yee-agent-tasks-item-status-running {
-      color: var(--yee-agent-tasks-primary, #1677ff);
+      color: var(--yee-agent-tasks-primary, var(--yee-color-primary, #1a6bf5));
     }
 
     &.yee-agent-tasks-item-status-waiting {
@@ -128,16 +128,16 @@
 
   &-action {
     padding: 1px 10px;
-    border-radius: 5px;
-    border: 1px solid var(--yee-agent-tasks-border, rgba(5, 5, 5, 15%));
+    border-radius: 8px;
+    border: 1px solid var(--yee-agent-tasks-border, var(--yee-color-border, #e4e9f4));
     background: transparent;
     cursor: pointer;
     font-size: 12px;
     color: var(--yee-agent-tasks-color, rgba(0, 0, 0, 65%));
 
     &:hover {
-      border-color: var(--yee-agent-tasks-primary, #1677ff);
-      color: var(--yee-agent-tasks-primary, #1677ff);
+      border-color: var(--yee-agent-tasks-primary, var(--yee-color-primary, #1a6bf5));
+      color: var(--yee-agent-tasks-primary, var(--yee-color-primary, #1a6bf5));
     }
   }
 
@@ -163,7 +163,7 @@
     height: 22px;
     padding: 0;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     background: transparent;
     cursor: pointer;
     color: var(--yee-agent-tasks-muted, rgba(0, 0, 0, 45%));
@@ -182,7 +182,7 @@
     height: 22px;
     padding: 0;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     background: transparent;
     cursor: pointer;
     color: var(--yee-agent-tasks-muted, rgba(0, 0, 0, 45%));
@@ -203,7 +203,7 @@
     gap: 2px;
     padding: 0 0 8px 6px;
     margin-left: 8px;
-    border-left: 2px solid var(--yee-agent-tasks-divider, rgba(5, 5, 5, 8%));
+    border-left: 2px solid var(--yee-agent-tasks-divider, var(--yee-color-split, #eaf0f6));
   }
 
   &-step {
@@ -224,7 +224,7 @@
   }
 
   &-step-running &-step-dot {
-    background: var(--yee-agent-tasks-primary, #1677ff);
+    background: var(--yee-agent-tasks-primary, var(--yee-color-primary, #1a6bf5));
   }
 
   &-step-success &-step-dot {
