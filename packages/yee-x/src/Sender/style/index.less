@@ -1,3 +1,5 @@
+@import '../../style/motion.less';
+
 @pls: .yee-sender;
 
 @{pls} {
@@ -8,6 +10,12 @@
   border: 1px solid rgba(0, 0, 0, 13%);
   border-radius: 8px;
   background-color: #fff;
+  transition:
+    border-color
+      var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+      var(--yee-motion-ease-out, @yee-motion-ease-out),
+    box-shadow var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+      var(--yee-motion-ease-out, @yee-motion-ease-out);
 
   &:focus-within {
     border: solid 1px rgba(0, 0, 0, 25%);
@@ -58,6 +66,13 @@
     align-items: center;
     justify-content: end;
     gap: 2px;
+
+    // loading 切换 Send↔CircleStop 时图标组件类型变化必然 remount，进场动画自动重放
+    &-preset svg {
+      animation: yee-sender-icon-in
+        var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+        var(--yee-motion-ease-out, @yee-motion-ease-out) both;
+    }
   }
 
   &-header {
@@ -72,11 +87,32 @@
       top: 0;
       right: 0;
       cursor: pointer;
+      transition: opacity
+        var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
+
+      &:hover {
+        opacity: 0.65;
+      }
     }
   }
 
   &-footer {
     padding: 16px;
     border-top: 1px solid var(--yee-color-split, #eaf0f6);
+  }
+
+  .yee-motion-guard();
+}
+
+@keyframes yee-sender-icon-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

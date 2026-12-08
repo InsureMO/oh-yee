@@ -1,3 +1,5 @@
+@import '../../style/motion.less';
+
 @pls: .yee-file-card;
 
 @{pls} {
@@ -45,5 +47,16 @@
     right: -8px;
     top: -8px;
     cursor: pointer;
+    transition:
+      transform var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
+
+    &:hover {
+      transform: scale(1.15);
+    }
   }
+
+  .yee-motion-guard();
 }

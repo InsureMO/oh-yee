@@ -1,6 +1,22 @@
+@import '../../style/motion.less';
+
 @hs: .yee-history;
 
 @{hs} {
+  // yee-c List 行 hover 换背景无过渡，仅在 History 作用域内补 transition，不改 yee-c
+  .yee-list-item {
+    transition: background-color
+      var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+      var(--yee-motion-ease-out, @yee-motion-ease-out);
+
+    &:hover,
+    &:focus-within {
+      @{hs}-menu-icon {
+        color: var(--yee-history-menu-hover-color, rgba(0, 0, 0, 65%));
+      }
+    }
+  }
+
   &-group {
     padding: 12px 8px 4px;
     font-size: 12px;
@@ -36,6 +52,9 @@
 
   &-menu-icon {
     color: var(--yee-history-menu-color, rgba(0, 0, 0, 45%));
+    transition: color
+      var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+      var(--yee-motion-ease-out, @yee-motion-ease-out);
   }
 
   &-desc {
@@ -50,4 +69,6 @@
   &-item-active {
     background: var(--yee-history-active-bg, rgba(0, 0, 0, 4%)) !important;
   }
+
+  .yee-motion-guard();
 }

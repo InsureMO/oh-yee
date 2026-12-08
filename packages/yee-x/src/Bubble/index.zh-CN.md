@@ -43,7 +43,7 @@ toc: 'content'
 | loading    | `boolean`         | 加载状态                | -   |
 | placement  | `'start' \| 'end'`| 消息位置                | `'start'` |
 | shape      | `'round'`         | 气泡形状                | -   |
-| typing     | `boolean`         | 打字效果                | -   |
+| typing     | `boolean`         | 打字效果：在 Bubble.List 的最新一条消息上显示闪烁光标（loading 时隐藏）| `true` |
 | visible    | `boolean`         | 是否可见                | -   |
 
 ### RoleType

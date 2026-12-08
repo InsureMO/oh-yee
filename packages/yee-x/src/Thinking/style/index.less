@@ -1,3 +1,5 @@
+@import '../../style/motion.less';
+
 @pls: .yee-thinking;
 @spin-kf: yee-thinking-spin;
 @blink-kf: yee-thinking-blink;
@@ -37,7 +39,8 @@
   }
 
   &-status-spin {
-    animation: @spin-kf 1s linear infinite;
+    animation: @spin-kf var(--yee-motion-duration-loop, @yee-motion-duration-loop) linear
+      infinite;
   }
 
   &-label {
@@ -58,7 +61,8 @@
     display: inline-flex;
     align-items: center;
     color: var(--yee-thinking-timer-color, rgba(0, 0, 0, 45%));
-    transition: transform 0.2s;
+    transition: transform var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+      var(--yee-motion-ease-in-out, @yee-motion-ease-in-out);
 
     &.folded {
       transform: rotate(-90deg);
@@ -94,7 +98,8 @@
     background: var(--yee-thinking-marker-color, rgba(0, 0, 0, 25%));
 
     &.blinking {
-      animation: @blink-kf 1.2s ease-in-out infinite;
+      animation: @blink-kf var(--yee-motion-duration-loop, @yee-motion-duration-loop)
+        ease-in-out infinite;
     }
   }
 
@@ -119,6 +124,8 @@
     white-space: pre-wrap;
     word-break: break-word;
   }
+
+  .yee-motion-guard();
 }
 
 @keyframes @spin-kf {

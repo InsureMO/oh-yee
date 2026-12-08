@@ -1,3 +1,6 @@
+@import '../../style/motion.less';
+@import '../../style/motion-keyframes.less';
+
 @pls: .yee-model-picker;
 @kf-none: none;
 
@@ -15,6 +18,8 @@
     cursor: pointer;
     font-size: 13px;
     color: var(--yee-model-picker-color, rgba(0, 0, 0, 88%));
+    transition: border-color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+      var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover:not(:disabled) {
       border-color: var(--yee-model-picker-primary, var(--yee-color-primary, #1a6bf5));
@@ -63,6 +68,8 @@
     cursor: pointer;
     text-align: start;
     color: var(--yee-model-picker-color, rgba(0, 0, 0, 88%));
+    transition: background-color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+      var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover:not(.disabled) {
       background: var(--yee-model-picker-hover-bg, rgba(0, 0, 0, 4%));
@@ -112,6 +119,12 @@
   &-item-check {
     flex: none;
     color: var(--yee-model-picker-primary, var(--yee-color-primary, #1a6bf5));
+
+    svg {
+      animation: yee-motion-fade-in
+        var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+        var(--yee-motion-ease-out, @yee-motion-ease-out) both;
+    }
   }
 
   &-metrics {
@@ -120,7 +133,8 @@
     flex-direction: column;
     gap: 2px;
     opacity: 0;
-    transition: opacity 0.2s;
+    transition: opacity var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+      var(--yee-motion-ease-out, @yee-motion-ease-out);
   }
 
   &-item:hover .yee-model-picker-metrics {
@@ -153,7 +167,8 @@
     width: 0;
     border-radius: 2px;
     background: var(--yee-model-picker-primary, var(--yee-color-primary, #1a6bf5));
-    transition: width 0.3s ease-out;
+    transition: width var(--yee-motion-duration-slow, @yee-motion-duration-slow)
+      var(--yee-motion-ease-out, @yee-motion-ease-out);
   }
 
   &-item:hover .yee-model-picker-metric-fill {
@@ -182,7 +197,9 @@
     border-radius: 8px;
     background: var(--yee-model-picker-switch-off, rgba(0, 0, 0, 15%));
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: background-color
+      var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+      var(--yee-motion-ease-out, @yee-motion-ease-out);
     padding: 0;
 
     &.on {
@@ -198,7 +215,8 @@
     height: 12px;
     border-radius: 50%;
     background: #fff;
-    transition: transform 0.2s;
+    transition: transform var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+      var(--yee-motion-ease-in-out, @yee-motion-ease-in-out);
   }
 
   &-switch.on .yee-model-picker-switch-knob {
@@ -230,6 +248,12 @@
     cursor: pointer;
     font-size: 12px;
     color: var(--yee-model-picker-muted, rgba(0, 0, 0, 65%));
+    transition:
+      background-color
+        var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &.active {
       background: var(--yee-model-picker-primary, var(--yee-color-primary, #1a6bf5));
@@ -245,4 +269,6 @@
     color: var(--yee-model-picker-muted, rgba(0, 0, 0, 45%));
     font-variant-numeric: tabular-nums;
   }
+
+  .yee-motion-guard();
 }

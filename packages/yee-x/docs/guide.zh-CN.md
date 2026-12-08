@@ -63,6 +63,23 @@ function App() {
 }
 ```
 
+## 动效（Motion）
+
+yee-x 组件内置统一的微动画（hover 反馈、状态切换、进场浮现等），时长与缓动曲线全部走 `--yee-motion-*` CSS 变量并带同值兜底。库产物不包含声明层，想全局调速或统一曲线时，在业务全局样式里声明同名变量即可：
+
+```css
+:root {
+  --yee-motion-duration-fast: 0.15s; /* hover / press 反馈 */
+  --yee-motion-duration-normal: 0.2s; /* 状态切换、图标交换 */
+  --yee-motion-duration-slow: 0.3s; /* 宽度、位移类布局过渡 */
+  --yee-motion-duration-loop: 1s; /* 循环指示（spin 周期） */
+  --yee-motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --yee-motion-ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+```
+
+组件遵循系统减弱动态效果设置（`prefers-reduced-motion: reduce`）：开启后组件自身动画瞬时完成；JS 驱动的 Flow 打字动画同样自动短路。
+
 ## TypeScript 支持
 
 yee-x 使用 TypeScript 编写，提供完整的类型定义：

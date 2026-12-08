@@ -1,3 +1,5 @@
+@import '../../style/motion.less';
+
 @pls: .yee-element-inspector;
 
 // Force a picking cursor over the app content while active, but NOT over the
@@ -14,7 +16,14 @@
 
 @{pls} {
   &-toggle {
-    transition: box-shadow 0.2s, background-color 0.2s, color 0.2s;
+    transition:
+      box-shadow var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      background-color
+        var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover {
       box-shadow: 0 6px 16px rgba(0, 0, 0, 20%);
@@ -33,10 +42,12 @@
     background-color: rgba(22, 119, 255, 8%);
     pointer-events: none;
     opacity: 0;
-    transition: opacity 0.1s;
+    transition: opacity var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+      var(--yee-motion-ease-out, @yee-motion-ease-out);
     will-change: transform, width, height;
   }
 
+  // 自绘 fixed 弹层不走 rc-motion，进场动画自己承担
   &-popover {
     position: fixed;
     z-index: 999999;
@@ -49,6 +60,9 @@
     color: #1f1f1f;
     font-size: 13px;
     overflow: hidden;
+    animation: yee-element-inspector-pop-in
+      var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+      var(--yee-motion-ease-out, @yee-motion-ease-out) both;
   }
 
   &-popover-header {
@@ -109,6 +123,9 @@
     box-shadow: 0 6px 24px rgba(0, 0, 0, 18%);
     color: #1f1f1f;
     font-size: 13px;
+    animation: yee-element-inspector-pop-in
+      var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+      var(--yee-motion-ease-out, @yee-motion-ease-out) both;
   }
 
   &-menu-item {
@@ -119,6 +136,12 @@
     border-radius: 8px;
     cursor: pointer;
     user-select: none;
+    transition:
+      background-color
+        var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover {
       background-color: rgba(22, 119, 255, 8%);
@@ -230,5 +253,19 @@
         background-color: rgba(255, 255, 255, 10%);
       }
     }
+  }
+
+  .yee-motion-guard();
+}
+
+@keyframes yee-element-inspector-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

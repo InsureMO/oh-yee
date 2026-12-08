@@ -1,3 +1,6 @@
+@import '../../style/motion.less';
+@import '../../style/motion-keyframes.less';
+
 @pls: .yee-bubble;
 
 @{pls} {
@@ -23,6 +26,28 @@
     background-color: var(--yee-bubble-content-bg-color, #f0f0f0);
     border-radius: var(--yee-bubble-content-border-radius, 12px);
     padding: 12px;
+    animation: yee-motion-fade-up
+      var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+      var(--yee-motion-ease-out, @yee-motion-ease-out) both;
+  }
+
+  // 流式输出提示：光标仅在列表最新一条（typing 且非 loading）上闪烁。
+  // 挂在最后一个子元素内使光标紧跟文字——默认路径内容包在块级 -p-content 中，
+  // 挂在 -content 自身会掉到文字下一行；纯字符串内容（自定义 parser）无子元素则不显示。
+  &-typing&-latest:not(&-loading) {
+    @{pls}-content > :last-child::after {
+      content: '';
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      margin-left: 2px;
+      vertical-align: -0.15em;
+      border-radius: 1px;
+      background-color: var(--yee-bubble-caret-color, currentColor);
+      animation: yee-bubble-caret-blink
+        var(--yee-motion-duration-loop, @yee-motion-duration-loop) step-end
+        infinite;
+    }
   }
 
   &-start {
@@ -55,6 +80,19 @@
     justify-content: end;
     gap: 2px;
     margin-top: var(--yee-bubble-footer-top, 6px);
+  }
+
+  .yee-motion-guard();
+}
+
+@keyframes yee-bubble-caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
   }
 }
 

@@ -43,7 +43,7 @@ A bubble component for chat interfaces
 | loading    | `boolean`         | Loading state        | - |
 | placement  | `'start' \| 'end'`| Message position     | `'start'` |
 | shape      | `'round'`         | Bubble shape         | - |
-| typing     | `boolean`         | Typing animation     | - |
+| typing     | `boolean`         | Typing animation: blinking caret on the latest message in Bubble.List (hidden while loading)     | `true` |
 | visible    | `boolean`         | Whether visible      | - |
 
 ### RoleType

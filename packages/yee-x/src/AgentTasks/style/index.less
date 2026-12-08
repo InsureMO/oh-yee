@@ -1,3 +1,6 @@
+@import '../../style/motion.less';
+@import '../../style/motion-keyframes.less';
+
 @pls: .yee-agent-tasks;
 
 @{pls} {
@@ -26,6 +29,12 @@
     font-size: 12px;
     color: var(--yee-agent-tasks-muted, rgba(0, 0, 0, 45%));
     white-space: nowrap;
+    transition:
+      background-color
+        var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover {
       background: var(--yee-agent-tasks-hover-bg, rgba(0, 0, 0, 4%));
@@ -134,6 +143,11 @@
     cursor: pointer;
     font-size: 12px;
     color: var(--yee-agent-tasks-color, rgba(0, 0, 0, 65%));
+    transition:
+      border-color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover {
       border-color: var(--yee-agent-tasks-primary, var(--yee-color-primary, #1a6bf5));
@@ -167,6 +181,12 @@
     background: transparent;
     cursor: pointer;
     color: var(--yee-agent-tasks-muted, rgba(0, 0, 0, 45%));
+    transition:
+      background-color
+        var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover {
       background: var(--yee-agent-tasks-hover-bg, rgba(0, 0, 0, 6%));
@@ -186,7 +206,12 @@
     background: transparent;
     cursor: pointer;
     color: var(--yee-agent-tasks-muted, rgba(0, 0, 0, 45%));
-    transition: transform 0.2s;
+    transition:
+      transform var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+        var(--yee-motion-ease-in-out, @yee-motion-ease-in-out),
+      background-color
+        var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover {
       background: var(--yee-agent-tasks-hover-bg, rgba(0, 0, 0, 6%));
@@ -204,6 +229,9 @@
     padding: 0 0 8px 6px;
     margin-left: 8px;
     border-left: 2px solid var(--yee-agent-tasks-divider, var(--yee-color-split, #eaf0f6));
+    animation: yee-motion-fade-up
+      var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+      var(--yee-motion-ease-out, @yee-motion-ease-out) both;
   }
 
   &-step {
@@ -241,4 +269,6 @@
     font-size: 13px;
     color: var(--yee-agent-tasks-muted, rgba(0, 0, 0, 45%));
   }
+
+  .yee-motion-guard();
 }

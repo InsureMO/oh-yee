@@ -1,3 +1,5 @@
+@import '../../style/motion.less';
+
 @pls: .yee-message-actions;
 @spin-kf: yee-message-actions-spin;
 
@@ -18,7 +20,12 @@
     background: transparent;
     cursor: pointer;
     color: var(--yee-message-actions-color, rgba(0, 0, 0, 45%));
-    transition: background-color 0.2s, color 0.2s;
+    transition:
+      background-color
+        var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover:not(:disabled) {
       background: var(--yee-message-actions-hover-bg, rgba(0, 0, 0, 6%));
@@ -46,7 +53,9 @@
     align-items: center;
 
     &.spin {
-      animation: @spin-kf 1s linear infinite;
+      animation: @spin-kf
+        var(--yee-motion-duration-loop, @yee-motion-duration-loop) linear
+        infinite;
     }
   }
 
@@ -68,6 +77,8 @@
     align-items: center;
     margin-inline-start: 4px;
   }
+
+  .yee-motion-guard();
 }
 
 @keyframes @spin-kf {

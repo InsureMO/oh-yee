@@ -1,3 +1,5 @@
+@import '../../style/motion.less';
+
 @pls: .yee-citations;
 @chip-pls: .yee-citation-chip;
 
@@ -27,7 +29,11 @@
     background: var(--yee-citations-bg, #fff);
     text-decoration: none;
     cursor: pointer;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition:
+      border-color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      box-shadow var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover {
       border-color: var(--yee-citations-border-hover, var(--yee-color-border-hover, #6a9ff8));
@@ -89,7 +95,12 @@
     text-decoration: none;
     cursor: pointer;
     font-variant-numeric: tabular-nums;
-    transition: border-color 0.2s, background-color 0.2s;
+    transition:
+      border-color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      background-color
+        var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover {
       border-color: var(--yee-citations-border-hover, var(--yee-color-border-hover, #6a9ff8));
@@ -107,6 +118,8 @@
     font-size: 11px;
     color: var(--yee-citations-label-color, rgba(0, 0, 0, 45%));
     cursor: pointer;
+    transition: color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+      var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover {
       color: var(--yee-citations-title-color, rgba(0, 0, 0, 65%));
@@ -146,6 +159,8 @@
     line-height: 18px;
     color: var(--yee-citations-preview-color, rgba(0, 0, 0, 65%));
   }
+
+  .yee-motion-guard();
 }
 
 @{chip-pls} {
@@ -166,10 +181,16 @@
   cursor: pointer;
   vertical-align: text-top;
   font-variant-numeric: tabular-nums;
-  transition: border-color 0.2s, background-color 0.2s;
+  transition:
+    border-color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+      var(--yee-motion-ease-out, @yee-motion-ease-out),
+    background-color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+      var(--yee-motion-ease-out, @yee-motion-ease-out);
 
   &:hover {
     border-color: var(--yee-citations-border-hover, var(--yee-color-border-hover, #6a9ff8));
     background: var(--yee-citations-chip-hover-bg, rgba(0, 0, 0, 4%));
   }
+
+  .yee-motion-guard();
 }

@@ -1,3 +1,5 @@
+@import '../../style/motion.less';
+
 @pls: .yee-plan-card;
 @spin-kf: yee-plan-card-spin;
 
@@ -29,7 +31,8 @@
     display: inline-flex;
     align-items: center;
     color: var(--yee-plan-card-muted, rgba(0, 0, 0, 45%));
-    transition: transform 0.2s;
+    transition: transform var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+      var(--yee-motion-ease-in-out, @yee-motion-ease-in-out);
 
     &.folded {
       transform: rotate(-90deg);
@@ -48,6 +51,11 @@
     border-radius: 8px;
     font-size: 13px;
     line-height: 20px;
+    transition:
+      background-color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      box-shadow var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover {
       background: var(--yee-plan-card-hover-bg, rgba(0, 0, 0, 4%));
@@ -122,6 +130,12 @@
     background: transparent;
     cursor: pointer;
     color: var(--yee-plan-card-muted, rgba(0, 0, 0, 45%));
+    transition:
+      background-color
+        var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover:not(:disabled) {
       background: var(--yee-plan-card-hover-bg, rgba(0, 0, 0, 6%));
@@ -139,7 +153,8 @@
     align-items: center;
     gap: 2px;
     opacity: 0;
-    transition: opacity 0.15s;
+    transition: opacity var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+      var(--yee-motion-ease-out, @yee-motion-ease-out);
   }
 
   &-step:hover &-step-actions {
@@ -173,7 +188,8 @@
   &-spin {
     display: inline-flex;
     align-items: center;
-    animation: @spin-kf 1s linear infinite;
+    animation: @spin-kf var(--yee-motion-duration-loop, @yee-motion-duration-loop) linear
+      infinite;
   }
 
   &-add-step {
@@ -187,6 +203,12 @@
     cursor: pointer;
     font-size: 13px;
     color: var(--yee-plan-card-muted, rgba(0, 0, 0, 45%));
+    transition:
+      background-color
+        var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover {
       background: var(--yee-plan-card-hover-bg, rgba(0, 0, 0, 4%));
@@ -210,6 +232,13 @@
     cursor: pointer;
     font-size: 13px;
     color: var(--yee-plan-card-color, rgba(0, 0, 0, 88%));
+    transition:
+      border-color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      opacity var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover {
       border-color: var(--yee-plan-card-primary, var(--yee-color-primary, #1a6bf5));
@@ -227,6 +256,8 @@
       opacity: 0.9;
     }
   }
+
+  .yee-motion-guard();
 }
 
 @keyframes @spin-kf {

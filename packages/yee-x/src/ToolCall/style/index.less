@@ -1,3 +1,6 @@
+@import '../../style/motion.less';
+@import '../../style/motion-keyframes.less';
+
 @pls: .yee-toolcall;
 @spin-kf: yee-toolcall-spin;
 
@@ -31,7 +34,8 @@
   &-spin {
     display: inline-flex;
     align-items: center;
-    animation: @spin-kf 1s linear infinite;
+    animation: @spin-kf var(--yee-motion-duration-loop, @yee-motion-duration-loop) linear
+      infinite;
   }
 
   &-name {
@@ -69,6 +73,12 @@
     background: transparent;
     cursor: pointer;
     color: var(--yee-toolcall-status-color, rgba(0, 0, 0, 45%));
+    transition:
+      background-color
+        var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover {
       background: var(--yee-toolcall-hover-bg, rgba(0, 0, 0, 6%));
@@ -79,7 +89,8 @@
     display: inline-flex;
     align-items: center;
     color: var(--yee-toolcall-status-color, rgba(0, 0, 0, 45%));
-    transition: transform 0.2s;
+    transition: transform var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+      var(--yee-motion-ease-in-out, @yee-motion-ease-in-out);
 
     &.folded {
       transform: rotate(-90deg);
@@ -88,6 +99,9 @@
 
   &-body {
     padding: 0 10px 8px;
+    animation: yee-motion-fade-up
+      var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+      var(--yee-motion-ease-out, @yee-motion-ease-out) both;
   }
 
   &-section {
@@ -118,6 +132,12 @@
     background: transparent;
     cursor: pointer;
     color: var(--yee-toolcall-label-color, rgba(0, 0, 0, 45%));
+    transition:
+      background-color
+        var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover {
       background: var(--yee-toolcall-hover-bg, rgba(0, 0, 0, 6%));
@@ -147,6 +167,8 @@
   &.yee-toolcall-error .yee-toolcall-icon {
     color: var(--yee-toolcall-error-color, #ff4d4f);
   }
+
+  .yee-motion-guard();
 }
 
 .yee-toolcall-group {
@@ -171,7 +193,8 @@
     display: inline-flex;
     align-items: center;
     color: var(--yee-toolcall-label-color, rgba(0, 0, 0, 45%));
-    transition: transform 0.2s;
+    transition: transform var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+      var(--yee-motion-ease-in-out, @yee-motion-ease-in-out);
 
     &.folded {
       transform: rotate(-90deg);
@@ -182,7 +205,12 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+    animation: yee-motion-fade-up
+      var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+      var(--yee-motion-ease-out, @yee-motion-ease-out) both;
   }
+
+  .yee-motion-guard();
 }
 
 @keyframes @spin-kf {

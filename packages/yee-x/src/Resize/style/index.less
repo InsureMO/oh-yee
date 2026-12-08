@@ -1,3 +1,5 @@
+@import '../../style/motion.less';
+
 @pls: .yee-resize;
 
 @{pls} {
@@ -11,7 +13,8 @@
     width: 4px;
     cursor: ew-resize;
     background-color: var(--yee-resize-handler-color, var(--yee-primary-color));
-    transition: opacity 0.2s linear;
+    transition: opacity var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+      var(--yee-motion-ease-out, @yee-motion-ease-out);
     opacity: 0;
 
     &:hover {
@@ -34,4 +37,6 @@
       }
     }
   }
+
+  .yee-motion-guard();
 }

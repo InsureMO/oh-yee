@@ -1,0 +1,25 @@
+// yee-x 微动画 token：编译期常量 + reduced-motion 守卫 mixin，本文件零 CSS 输出。
+// 运行时覆盖：消费者在任意上游 CSS 定义同名 --yee-motion-* 变量即可（文档见 docs/guide.*.md 动效章节）。
+
+@yee-motion-duration-fast: 0.15s;
+@yee-motion-duration-normal: 0.2s;
+@yee-motion-duration-slow: 0.3s;
+@yee-motion-duration-loop: 1s;
+@yee-motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+@yee-motion-ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+
+// 在组件样式根选择器块末尾调用，守卫随组件样式自包含（消费者可能只用单个组件）
+.yee-motion-guard() {
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    & *,
+    & *::before,
+    & *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
+    }
+  }
+}

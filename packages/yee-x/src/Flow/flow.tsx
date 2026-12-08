@@ -23,6 +23,13 @@ const Flow = forwardRef<HTMLDivElement, FlowProps>((props, ref) => {
   const cls = clsx(prefixCls, className);
 
   const flow = () => {
+    // JS 驱动的滚动动画不受 CSS reduced-motion 守卫约束，这里手动短路
+    if (
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
     let prevTimeStamp: number;
     let posx = 1;
     let posy = 1;

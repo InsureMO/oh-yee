@@ -111,6 +111,8 @@ const Bubble: FC<
     <div
       className={clsx(prefixCls, `${prefixCls}-${placement}`, {
         [`${prefixCls}-typing`]: typing,
+        [`${prefixCls}-loading`]: loading,
+        [`${prefixCls}-latest`]: latest,
       })}
     >
       {placement === 'start' && avatarNode}

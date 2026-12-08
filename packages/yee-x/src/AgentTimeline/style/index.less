@@ -1,3 +1,6 @@
+@import '../../style/motion.less';
+@import '../../style/motion-keyframes.less';
+
 @pls: .yee-agent-timeline;
 @spin-kf: yee-agent-timeline-spin;
 
@@ -120,13 +123,18 @@
     cursor: pointer;
     font-size: 12px;
     color: var(--yee-agent-timeline-muted, rgba(0, 0, 0, 45%));
+    transition: background-color
+      var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+      var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover {
       background: var(--yee-agent-timeline-hover-bg, rgba(0, 0, 0, 6%));
     }
 
     svg {
-      transition: transform 0.2s;
+      transition: transform
+        var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+        var(--yee-motion-ease-in-out, @yee-motion-ease-in-out);
     }
 
     &.open svg {
@@ -147,13 +155,20 @@
     padding-left: 12px;
     margin-left: 10px;
     border-left: 2px solid var(--yee-agent-timeline-divider, var(--yee-color-split, #eaf0f6));
+    animation: yee-motion-fade-up
+      var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+      var(--yee-motion-ease-out, @yee-motion-ease-out) both;
   }
 
   &-spin {
     display: inline-flex;
     align-items: center;
-    animation: @spin-kf 1s linear infinite;
+    animation: @spin-kf
+      var(--yee-motion-duration-loop, @yee-motion-duration-loop) linear
+      infinite;
   }
+
+  .yee-motion-guard();
 }
 
 @keyframes @spin-kf {

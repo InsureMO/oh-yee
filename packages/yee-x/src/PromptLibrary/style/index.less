@@ -1,3 +1,5 @@
+@import '../../style/motion.less';
+
 @pls: .yee-prompt-library;
 
 @{pls} {
@@ -23,6 +25,8 @@
     background: transparent;
     cursor: pointer;
     text-align: start;
+    transition: background-color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+      var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover {
       background: var(--yee-prompt-library-hover-bg, rgba(0, 0, 0, 4%));
@@ -85,6 +89,8 @@
     outline: none;
     vertical-align: middle;
     margin: 0 2px;
+    transition: border-color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+      var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:focus {
       border-style: solid;
@@ -134,6 +140,8 @@
     color: #fff;
     cursor: pointer;
     font-size: 13px;
+    transition: opacity var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+      var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover:not(:disabled) {
       opacity: 0.9;
@@ -144,4 +152,6 @@
       cursor: not-allowed;
     }
   }
+
+  .yee-motion-guard();
 }

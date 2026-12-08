@@ -31,6 +31,23 @@ yarn add yee-x
 pnpm add yee-x
 ```
 
+## Motion
+
+Components ship unified micro-animations (hover feedback, state transitions, entrance fades). Durations and easings resolve through `--yee-motion-*` CSS variables with identical built-in fallbacks. The library output contains no declaration layer — declare the variables in your global CSS to retune globally:
+
+```css
+:root {
+  --yee-motion-duration-fast: 0.15s; /* hover / press feedback */
+  --yee-motion-duration-normal: 0.2s; /* state switches, icon swaps */
+  --yee-motion-duration-slow: 0.3s; /* width / position layout transitions */
+  --yee-motion-duration-loop: 1s; /* looping indicators (spin period) */
+  --yee-motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --yee-motion-ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+```
+
+Components respect the OS reduced-motion setting (`prefers-reduced-motion: reduce`): animations finish instantly when enabled; the JS-driven Flow typing animation short-circuits as well.
+
 ## Next Steps
 
 - Check [Components](/components) for all available components

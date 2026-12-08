@@ -1,3 +1,6 @@
+@import '../../style/motion.less';
+@import '../../style/motion-keyframes.less';
+
 @pls: .yee-codeblock;
 
 @{pls} {
@@ -18,6 +21,13 @@
       display: inline-flex;
       flex-wrap: 1;
       justify-content: flex-end;
+
+      // 复制↔已复制图标切换时组件类型变化必然 remount，进场动画自动重放
+      .yee-btn svg {
+        animation: yee-motion-fade-in
+          var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+          var(--yee-motion-ease-out, @yee-motion-ease-out) both;
+      }
     }
   }
 
@@ -25,4 +35,6 @@
     padding: 16px;
     background-color: var(--yee-codeblock-content-bg-color, #fafafa);
   }
+
+  .yee-motion-guard();
 }

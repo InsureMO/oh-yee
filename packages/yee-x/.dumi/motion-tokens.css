@@ -1,0 +1,10 @@
+/* 文档站演示用：定义 yee-x 微动画运行时 token。
+   库产物不携带声明层（fallback 即渲染值），消费者按需复制本段到业务全局样式即可统一调速。 */
+:root {
+  --yee-motion-duration-fast: 0.15s;
+  --yee-motion-duration-normal: 0.2s;
+  --yee-motion-duration-slow: 0.3s;
+  --yee-motion-duration-loop: 1s;
+  --yee-motion-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --yee-motion-ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+}

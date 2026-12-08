@@ -1,3 +1,5 @@
+@import '../../style/motion.less';
+
 @ac: .yee-artifact-card;
 
 @{ac} {
@@ -8,6 +10,8 @@
   border: 1px solid var(--yee-artifact-card-border, var(--yee-color-border, #e4e9f4));
   border-radius: 8px;
   background: var(--yee-artifact-card-bg, #fff);
+  transition: border-color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+    var(--yee-motion-ease-out, @yee-motion-ease-out);
 
   & + @{ac} {
     margin-top: 8px;
@@ -80,6 +84,12 @@
     color: var(--yee-artifact-card-action-color, rgba(0, 0, 0, 65%));
     cursor: pointer;
     user-select: none;
+    transition:
+      background-color
+        var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover {
       background: var(--yee-artifact-card-action-hover-bg, rgba(0, 0, 0, 4%));
@@ -126,4 +136,6 @@
   &-group-list @{ac} {
     border: 1px solid var(--yee-artifact-card-border, var(--yee-color-border, #e4e9f4));
   }
+
+  .yee-motion-guard();
 }

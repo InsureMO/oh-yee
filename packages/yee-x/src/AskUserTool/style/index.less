@@ -1,3 +1,5 @@
+@import '../../style/motion.less';
+
 @pls: .yee-ask-user-tool;
 
 @{pls} {
@@ -46,7 +48,8 @@
     cursor: pointer;
     font-size: 13px;
     color: var(--yee-ask-user-tool-muted, rgba(0, 0, 0, 65%));
-    transition: color 0.2s;
+    transition: color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+      var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &::after {
       content: '';
@@ -57,7 +60,9 @@
       height: 2px;
       border-radius: 1px;
       background: transparent;
-      transition: background 0.2s;
+      transition: background-color
+        var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
     }
 
     &:hover {
@@ -130,7 +135,12 @@
     border-radius: 8px;
     border: 1px solid var(--yee-ask-user-tool-option-border, var(--yee-color-border, #e4e9f4));
     background: var(--yee-ask-user-tool-option-bg, #fff);
-    transition: border-color 0.2s, background 0.2s;
+    transition:
+      border-color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      background-color
+        var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover {
       border-color: var(--yee-ask-user-tool-primary, var(--yee-color-primary, #1a6bf5));
@@ -180,6 +190,8 @@
       var(--yee-ask-user-tool-option-border, var(--yee-color-border, #e4e9f4));
     background: var(--yee-ask-user-tool-option-bg, #fff);
     color: var(--yee-ask-user-tool-muted, rgba(0, 0, 0, 45%));
+    transition: border-color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+      var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:focus-within,
     &.active {
@@ -217,6 +229,8 @@
     color: #fff;
     cursor: pointer;
     font-size: 13px;
+    transition: opacity var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+      var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover:not(:disabled) {
       opacity: 0.9;
@@ -286,9 +300,17 @@
     background: transparent;
     cursor: pointer;
     color: var(--yee-ask-user-tool-muted, rgba(0, 0, 0, 45%));
+    transition:
+      background-color
+        var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out),
+      color var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+        var(--yee-motion-ease-out, @yee-motion-ease-out);
 
     &:hover {
       background: var(--yee-ask-user-tool-hover-bg, rgba(0, 0, 0, 6%));
     }
   }
+
+  .yee-motion-guard();
 }
