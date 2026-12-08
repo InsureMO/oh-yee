@@ -1,5 +1,11 @@
 # @rainbow-oh/yee-x
 
+## 0.8.1
+
+### Patch Changes
+
+- Refactor styles across multiple components to use new color variables and improve consistency
+
 ## 0.8.0
 
 ### Minor Changes
