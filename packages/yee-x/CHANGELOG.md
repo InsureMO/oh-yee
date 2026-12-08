@@ -1,5 +1,11 @@
 # @rainbow-oh/yee-x
 
+## 0.8.2
+
+### Patch Changes
+
+- feat: enhance motion effects across components
+
 ## 0.8.1
 
 ### Patch Changes
