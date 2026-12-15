@@ -4,16 +4,28 @@ import React, {
   forwardRef,
   useEffect,
   useImperativeHandle,
+  useMemo,
   useRef,
 } from 'react';
 import useVirtualList from '../hooks/useVirtualList';
 import { useLocale } from '../locale';
 import type { OptionsContextValue, OptionsProps } from './interface';
+import Group from './group';
 import Option from './option';
+import { flattenOptions, OptionRow, RenderRow } from './utils';
 
 export const OptionsCtx = createContext<OptionsContextValue>(
   {} as OptionsContextValue,
 );
+
+/** Multi-column layout: one row holding up to `columns` option cells. */
+interface GridRow {
+  type: 'grid-row';
+  items: Array<OptionRow>;
+  key: string;
+}
+
+type LayoutRow = RenderRow | GridRow;
 
 const Options = forwardRef<HTMLDivElement, OptionsProps>(
   (props, ref: React.Ref<HTMLDivElement>) => {
@@ -44,11 +56,58 @@ const Options = forwardRef<HTMLDivElement, OptionsProps>(
     const rootRef = useRef<HTMLDivElement | null>(null);
     useImperativeHandle(ref, () => rootRef.current as HTMLDivElement, []);
 
-    // In multi-column virtual mode, each "row" contains `columns` options.
-    // The virtual list tracks rows, not individual options.
-    const rowCount = multiColumn
-      ? Math.ceil(options.length / columns)
-      : options.length;
+    const { rows: flatRows, leaves } = useMemo(
+      () => flattenOptions(options),
+      [options],
+    );
+
+    // Unified row model for the virtual layouts: group headers are standalone
+    // full-width rows; in multi-column virtual mode option rows are chunked
+    // into grid rows of `columns` cells. Non-virtual multi-column renders
+    // flat rows as direct grid items (headers span via CSS), so it keeps the
+    // unchunked row list.
+    const layoutRows = useMemo<LayoutRow[]>(() => {
+      if (!multiColumn || !virtual) return flatRows;
+      const out: LayoutRow[] = [];
+      let bucket: OptionRow[] = [];
+      const flush = () => {
+        if (bucket.length) {
+          out.push({
+            type: 'grid-row',
+            items: bucket,
+            key: `__row_${out.length}`,
+          });
+          bucket = [];
+        }
+      };
+      flatRows.forEach((row) => {
+        if (row.type === 'group') {
+          flush();
+          out.push(row);
+        } else {
+          bucket.push(row);
+          if (bucket.length === columns) flush();
+        }
+      });
+      flush();
+      return out;
+    }, [flatRows, multiColumn, virtual, columns]);
+
+    // Leaf index -> layout row index, so keyboard navigation (which works on
+    // flat leaf indices) can scroll the virtual viewport to the right row.
+    const leafToRow = useMemo(() => {
+      const map: number[] = [];
+      layoutRows.forEach((row, idx) => {
+        if (row.type === 'option') {
+          map[row.leafIndex] = idx;
+        } else if (row.type === 'grid-row') {
+          row.items.forEach((item) => {
+            map[item.leafIndex] = idx;
+          });
+        }
+      });
+      return map;
+    }, [layoutRows]);
 
     const {
       start,
@@ -59,21 +118,17 @@ const Options = forwardRef<HTMLDivElement, OptionsProps>(
       onScroll,
       scrollToIndex,
     } = useVirtualList({
-      itemCount: virtual ? rowCount : 0,
+      itemCount: virtual ? layoutRows.length : 0,
       itemHeight,
     });
 
-    // Expose the virtual scroll API to the parent.
-    // In multi-column mode, the parent passes a flat option index, so we
-    // convert it to a row index before scrolling.
+    // Expose the virtual scroll API to the parent. The parent passes a flat
+    // leaf index (keyboard focus order); we convert it to a layout row index.
     useEffect(() => {
       if (!virtual || !virtualApiRef) return;
       virtualApiRef.current = {
-        scrollToIndex: (flatIndex: number) => {
-          const rowIndex = multiColumn
-            ? Math.floor(flatIndex / columns)
-            : flatIndex;
-          scrollToIndex(rowIndex);
+        scrollToIndex: (leafIndex: number) => {
+          scrollToIndex(leafToRow[leafIndex] ?? 0);
         },
       };
       return () => {
@@ -81,7 +136,7 @@ const Options = forwardRef<HTMLDivElement, OptionsProps>(
           virtualApiRef.current = null;
         }
       };
-    }, [virtual, virtualApiRef, scrollToIndex, multiColumn, columns]);
+    }, [virtual, virtualApiRef, scrollToIndex, leafToRow]);
 
     // Reset scroll position when options change.
     useEffect(() => {
@@ -92,23 +147,21 @@ const Options = forwardRef<HTMLDivElement, OptionsProps>(
 
     // Bring the focused option into view.
     useEffect(() => {
-      if (options.length === 0) return;
+      if (leaves.length === 0) return;
       if (focusedKey === '') return;
-      const focusedIndex = options.findIndex((o) => o.value === focusedKey);
-      if (focusedIndex < 0) return;
+      const leafIndex = leaves.findIndex((o) => o.value === focusedKey);
+      if (leafIndex < 0) return;
 
       if (virtual) {
-        const rowIndex = multiColumn
-          ? Math.floor(focusedIndex / columns)
-          : focusedIndex;
-        scrollToIndex(rowIndex);
+        scrollToIndex(leafToRow[leafIndex] ?? 0);
         return;
       }
 
       const container = rootRef.current;
       if (!container) return;
+      // Headers have no role="option", so element order matches leaf order.
       const optionElements = container.querySelectorAll('[role="option"]');
-      const targetElement = optionElements[focusedIndex] as
+      const targetElement = optionElements[leafIndex] as
         | HTMLElement
         | undefined;
       if (targetElement) {
@@ -122,17 +175,9 @@ const Options = forwardRef<HTMLDivElement, OptionsProps>(
           container.scrollTop -= containerRect.top - targetRect.top;
         }
       }
-    }, [
-      focusedKey,
-      virtual,
-      options,
-      scrollToIndex,
-      rootRef,
-      multiColumn,
-      columns,
-    ]);
+    }, [focusedKey, virtual, leaves, leafToRow, scrollToIndex, rootRef]);
 
-    const isEmpty = options.length === 0;
+    const isEmpty = leaves.length === 0;
     const ctxValue = {
       prefixCls,
       selectedKeys,
@@ -142,76 +187,9 @@ const Options = forwardRef<HTMLDivElement, OptionsProps>(
       onSelect,
     };
 
-    // ----- Virtual + multi-column: render rows of N options -----
-    if (virtual && multiColumn && !isEmpty) {
-      const visibleRows = [];
-      for (let rowIdx = start; rowIdx < end; rowIdx++) {
-        const rowOptions = [];
-        for (let col = 0; col < columns; col++) {
-          const flatIdx = rowIdx * columns + col;
-          if (flatIdx < options.length) {
-            rowOptions.push({ option: options[flatIdx], flatIdx });
-          }
-        }
-        visibleRows.push({ rowIdx, rowOptions });
-      }
-
-      return (
-        <div
-          {...rest}
-          className={clsx(
-            `${prefixCls}-popup`,
-            `${prefixCls}-popup-virtual`,
-            popupClassName,
-          )}
-          style={popupStyle}
-          ref={rootRef}
-          role="listbox"
-          aria-multiselectable={multiple || undefined}
-          tabIndex={-1}
-        >
-          <OptionsCtx.Provider value={ctxValue}>
-            <div
-              className={`${prefixCls}-popup-viewport`}
-              ref={viewportRef}
-              onScroll={onScroll}
-              style={{ maxHeight: listHeight, overflowY: 'auto' }}
-            >
-              <div style={{ height: totalHeight, position: 'relative' }}>
-                {visibleRows.map(({ rowIdx, rowOptions }, ri) => (
-                  <div
-                    key={rowIdx}
-                    className={`${prefixCls}-popup-grid-row`}
-                    style={{
-                      position: 'absolute',
-                      top: 0,
-                      left: 0,
-                      right: 0,
-                      height: itemHeight,
-                      transform: `translateY(${offsetY + ri * itemHeight}px)`,
-                      display: 'grid',
-                      gridTemplateColumns: `repeat(${columns}, 1fr)`,
-                    }}
-                  >
-                    {rowOptions.map(({ option, flatIdx }) => (
-                      <Option
-                        {...option}
-                        key={option.value}
-                        dataTestId={`${dataTestId}-${flatIdx}`}
-                      />
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </OptionsCtx.Provider>
-        </div>
-      );
-    }
-
-    // ----- Virtual single-column: render visible window -----
+    // ----- Virtual: render the visible window of layout rows -----
     if (virtual && !isEmpty) {
-      const visibleOptions = options.slice(start, end);
+      const visibleRows = layoutRows.slice(start, end);
       return (
         <div
           {...rest}
@@ -234,21 +212,55 @@ const Options = forwardRef<HTMLDivElement, OptionsProps>(
               style={{ maxHeight: listHeight, overflowY: 'auto' }}
             >
               <div style={{ height: totalHeight, position: 'relative' }}>
-                {visibleOptions.map((option, i) => (
-                  <Option
-                    {...option}
-                    key={option.value}
-                    dataTestId={`${dataTestId}-${start + i}`}
-                    style={{
-                      position: 'absolute',
-                      top: 0,
-                      left: 0,
-                      right: 0,
-                      height: itemHeight,
-                      transform: `translateY(${offsetY + i * itemHeight}px)`,
-                    }}
-                  />
-                ))}
+                {visibleRows.map((row, i) => {
+                  const rowStyle: React.CSSProperties = {
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: itemHeight,
+                    transform: `translateY(${offsetY + i * itemHeight}px)`,
+                  };
+                  if (row.type === 'group') {
+                    return (
+                      <Group
+                        key={row.key}
+                        prefixCls={prefixCls}
+                        label={row.label}
+                        style={rowStyle}
+                      />
+                    );
+                  }
+                  if (row.type === 'grid-row') {
+                    return (
+                      <div
+                        key={row.key}
+                        className={`${prefixCls}-popup-grid-row`}
+                        style={{
+                          ...rowStyle,
+                          display: 'grid',
+                          gridTemplateColumns: `repeat(${columns}, 1fr)`,
+                        }}
+                      >
+                        {row.items.map((item) => (
+                          <Option
+                            {...item.option}
+                            key={item.key}
+                            dataTestId={`${dataTestId}-${item.leafIndex}`}
+                          />
+                        ))}
+                      </div>
+                    );
+                  }
+                  return (
+                    <Option
+                      {...row.option}
+                      key={row.key}
+                      dataTestId={`${dataTestId}-${row.leafIndex}`}
+                      style={rowStyle}
+                    />
+                  );
+                })}
               </div>
             </div>
           </OptionsCtx.Provider>
@@ -280,13 +292,27 @@ const Options = forwardRef<HTMLDivElement, OptionsProps>(
           <div className={`${prefixCls}-empty`}>{select.noData}</div>
         ) : (
           <OptionsCtx.Provider value={ctxValue}>
-            {options.map((option, index: number) => (
-              <Option
-                {...option}
-                key={option.value}
-                dataTestId={`${dataTestId}-${index}`}
-              />
-            ))}
+            {layoutRows.map((row) => {
+              if (row.type === 'group') {
+                return (
+                  <Group
+                    key={row.key}
+                    prefixCls={prefixCls}
+                    label={row.label}
+                  />
+                );
+              }
+              if (row.type === 'option') {
+                return (
+                  <Option
+                    {...row.option}
+                    key={row.key}
+                    dataTestId={`${dataTestId}-${row.leafIndex}`}
+                  />
+                );
+              }
+              return null;
+            })}
           </OptionsCtx.Provider>
         )}
       </div>

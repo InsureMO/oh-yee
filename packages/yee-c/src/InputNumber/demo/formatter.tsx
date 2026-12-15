@@ -11,7 +11,7 @@ export default () => {
       <InputNumber
         defaultValue={1000}
         // formatter={(value) => `$ ${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
-        formatter={(v) => v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+        formatter={(v) => v.toFixed(2).replace(/(\d)(?=(\d\d)+(\d)(?!\d))/g, '$1,')}
         parser={(value) => value!.replace(/\$\s?|(,*)/g, '')}
         placeholder="Formatted currency"
       />

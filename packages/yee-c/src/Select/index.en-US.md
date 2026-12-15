@@ -21,6 +21,7 @@ Select component for choosing from a set of options.
 <code src="./demo/allowClear.tsx" title="Allow Clear" description="Allow clear selected value"></code>
 <code src="./demo/multiple.tsx" title="Multiple" description="Multiple selection mode"></code>
 <code src="./demo/search.tsx" title="Search" description="Searchable Select"></code>
+<code src="./demo/group.tsx" title="Grouped Options" description="Options support grouping: an option with an options array renders as a group header, and its children become selectable values"></code>
 <code src="./demo/tags.tsx" title="Tags" description="Tags mode Select"></code>
 <code src="./demo/orphan.tsx" title="Orphan Value" description="Display and custom styling when the value is not in options"></code>
 <code src="./demo/virtual.tsx" title="Virtual Scroll" description="Virtual scrolling for large datasets (thousands of options)"></code>
@@ -44,7 +45,7 @@ Select component for choosing from a set of options.
 | placeholder | `string` | Placeholder text | - |
 | placement | `'top' \| 'bottom' \| 'topLeft' \| 'topRight' \| 'bottomLeft' \| 'bottomRight'` | Dropdown position | - |
 | searchable | `boolean` | Whether searchable | - |
-| options | `Array<Option>` | Dropdown options | - |
+| options | `Array<Option>` | Dropdown options. An option with an `options` array renders as a group header (non-selectable); its children become selectable values. Only one level of grouping is supported | - |
 | mode | `'multiple' \| 'tags'` | Selection mode | - |
 | codeTableName | `string` | Code table name | - |
 | optionFilterProp | `string` | Property to filter by when searching | `label` |
@@ -52,7 +53,7 @@ Select component for choosing from a set of options.
 | orphanClassName | `string` | Extra class name for the displayed value when it is not in `options` (orphan value). An orphan value is shown as the raw value itself by default | - |
 | orphanStyle | `React.CSSProperties` | Extra inline style for the displayed value when it is not in `options` (orphan value) | - |
 | onChange | `(value: string \| number \| Array<string \| number>, options?: Option \| undefined \| Option[]) => void` | Value change callback | - |
-| onFilter | `(value: string, options: Array<Option>) => Array<Option>` | Search callback | - |
+| onFilter | `(value: string, options: Array<Option>) => Array<Option>` | Search callback. With groups, it receives the flattened leaf options; return the original option object references and the group structure is restored automatically | - |
 | virtual | `boolean` | Enable virtual scrolling. Only the options in the visible window are rendered, so the DOM node count stays constant regardless of the total. Recommended for hundreds or thousands of options | `false` |
 | itemHeight | `number` | Fixed height of each option in pixels. Must be a fixed value when `virtual` is enabled | `32` |
 | listHeight | `number` | Max height of the dropdown popup in pixels | `200` |
@@ -69,4 +70,5 @@ Select component for choosing from a set of options.
 | title | `string` | Native title | - |
 | label | `string` | Display label | - |
 | value | `string \| number` | Value | - |
+| options | `Array<Option>` | Child options. When set, this option renders as a group header (not selectable, excluded from search and keyboard navigation) | - |
 | [prop: string] | `any` | Other properties | - |

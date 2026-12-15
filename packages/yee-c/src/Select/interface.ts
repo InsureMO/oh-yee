@@ -1,7 +1,7 @@
 import type { SelectorProps } from '../Selector';
 import type { TriggerProps } from '../Trigger';
 import type { DataAttributeProps } from '../utils/types';
-export type Option = {
+export interface Option {
   /**
    * Whether disabled
    */
@@ -22,7 +22,30 @@ export type Option = {
    * Other properties
    */
   [prop: string]: any;
-};
+}
+
+/**
+ * Group header: renders as a non-selectable title row above its child
+ * options. Has no own value and is excluded from search and keyboard
+ * navigation.
+ */
+export interface OptionGroup {
+  /**
+   * Group title
+   */
+  label: string;
+  /**
+   * Selectable child options. Only one level of grouping is supported.
+   */
+  options: Array<Option>;
+  /**
+   * Other properties
+   */
+  [prop: string]: any;
+}
+
+/** A dropdown list item: a selectable option or a group header. */
+export type OptionOrGroup = Option | OptionGroup;
 
 export interface SelectProps
   extends
@@ -87,9 +110,10 @@ export interface SelectProps
    */
   searchable?: boolean;
   /**
-   * Dropdown options
+   * Dropdown options. An item with an `options` array (OptionGroup) renders
+   * as a non-selectable group header.
    */
-  options?: Array<Option>;
+  options?: Array<OptionOrGroup>;
   /**
    * Selection mode
    */
@@ -221,9 +245,9 @@ export interface OptionsProps extends Omit<
    */
   prefixCls: string;
   /**
-   * Dropdown options
+   * Dropdown options. May contain group headers (OptionGroup items).
    */
-  options: Array<Option>;
+  options: Array<OptionOrGroup>;
   /**
    * Popup container class name
    */

@@ -225,6 +225,11 @@ export default function useSelectKeyboard({
 
   // Main keyboard handler - returns the onKeyDown function to use with Input
   const onKeyDown = (event: React.KeyboardEvent) => {
+    // IME composition: Enter confirms candidate text and arrows pick
+    // candidates — none of these keys should drive the dropdown.
+    if (event.nativeEvent.isComposing) {
+      return;
+    }
     // When dropdown is closed, handle Enter to open it
     if (!open) {
       if (event.key === 'Enter') {

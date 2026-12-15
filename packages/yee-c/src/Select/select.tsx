@@ -11,9 +11,14 @@ import Trigger from '../Trigger';
 import useMergedState from '../hooks/useMergedState';
 import mergeContextToProps from '../utils/mergeContextToProps';
 import useSelectKeyboard from './hooks/useSelectKeyboard';
-import { Option, SelectProps } from './interface';
+import { Option, OptionOrGroup, SelectProps } from './interface';
 import Options from './options';
 import Omit from '../utils/omit';
+import {
+  flattenOptions,
+  isGroupOption,
+  regroupOptions,
+} from './utils';
 import './style/index.less';
 
 // ---------------------------------------------------------------------------
@@ -99,6 +104,10 @@ const Select = (baseprops: SelectProps) => {
     virtualApiRef.current?.scrollToIndex(index);
   }, []);
 
+  // Flat leaf options across groups — drives value lookup, the Selector's
+  // display backfill and custom filtering.
+  const allLeaves = useMemo(() => flattenOptions(options).leaves, [options]);
+
   const getOptions = (keys: string | number | Array<string | number>) => {
     if (keys === '' || keys === null) {
       return undefined;
@@ -108,13 +117,15 @@ const Select = (baseprops: SelectProps) => {
         return [];
       }
       return keys.map((key) => {
-        const opt = options.find((o) => matchValue(o.value, key, looseMatch));
+        const opt = allLeaves.find((o) =>
+          matchValue(o.value, key, looseMatch),
+        );
         return opt ?? { value: key, label: String(key) };
       });
     }
 
     return (
-      options.find((opt) => matchValue(opt.value, keys, looseMatch)) ?? {
+      allLeaves.find((opt) => matchValue(opt.value, keys, looseMatch)) ?? {
         value: keys,
         label: String(keys),
       }
@@ -177,18 +188,37 @@ const Select = (baseprops: SelectProps) => {
       return options;
     }
     if (onFilter) {
-      return onFilter(searchValue, options);
+      // Custom filters receive flat leaf options; grouping is restored by
+      // identity, so returned options must be the original objects.
+      return regroupOptions(onFilter(searchValue, allLeaves), options);
     }
     const low = String(searchValue).toLowerCase();
-    return options.filter((item) => {
+    const matches = (item: Option) => {
       const label = item[optionFilterProp].toLowerCase();
       return label.includes(low);
-    });
-  }, [searchValue, optionFilterProp, options]);
+    };
+    // Filter each group's children; drop groups left with no children.
+    return options
+      .map((option): OptionOrGroup =>
+        isGroupOption(option)
+          ? { ...option, options: option.options.filter(matches) }
+          : option,
+      )
+      .filter((option) =>
+        isGroupOption(option) ? option.options.length > 0 : matches(option),
+      );
+  }, [searchValue, optionFilterProp, options, onFilter, allLeaves]);
+
+  // Keyboard navigation only walks selectable leaves, so group headers
+  // never take focus.
+  const filteredLeaves = useMemo(
+    () => flattenOptions(filteredOpts).leaves,
+    [filteredOpts],
+  );
 
   // Get keyboard handler for the input
   const { focusedKey, onKeyDown } = useSelectKeyboard({
-    options: filteredOpts,
+    options: filteredLeaves,
     open,
     selectedKeys: mergedValue,
     columns,
@@ -233,7 +263,7 @@ const Select = (baseprops: SelectProps) => {
         {...Omit(rest, ['forceRender'])}
         mode={mode}
         value={searchValue}
-        options={options}
+        options={allLeaves}
         disabled={disabled}
         loading={loading}
         selectedKeys={mergedValue}

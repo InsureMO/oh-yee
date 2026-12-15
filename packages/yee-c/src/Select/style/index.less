@@ -49,6 +49,33 @@
     }
   }
 
+  // Group header: non-interactive title row rendered between options.
+  &-option-group {
+    padding: var(--yee-select-option-padding);
+    color: var(
+      --yee-select-group-name-font-color,
+      var(--yee-color-text-description)
+    );
+    font-size: 12px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    cursor: default;
+    user-select: none;
+  }
+
+  // In virtual mode each row has a fixed inline height; center the header
+  // content vertically like options.
+  &-popup-virtual &-option-group {
+    display: flex;
+    align-items: center;
+  }
+
+  // Multi-column grid: a group header spans the entire row.
+  &-popup-grid &-option-group {
+    grid-column: 1 / -1;
+  }
+
   // In virtual mode each option has a fixed inline height; center its content
   // vertically so it stays aligned regardless of the inherited line-height.
   &-popup-virtual &-option {
