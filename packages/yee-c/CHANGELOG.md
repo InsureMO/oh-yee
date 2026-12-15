@@ -1,5 +1,11 @@
 # @rainbow-oh/yee-c
 
+## 0.16.4
+
+### Patch Changes
+
+- feat(Select): add support for grouped options in Select component
+
 ## 0.16.3
 
 ### Patch Changes
