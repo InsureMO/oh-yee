@@ -1,5 +1,11 @@
 # @rainbow-oh/yee-c
 
+## 0.16.5
+
+### Patch Changes
+
+- feat(JsonViewer): enhance JSON viewer with line numbers and collapsible nodes
+
 ## 0.16.4
 
 ### Patch Changes
