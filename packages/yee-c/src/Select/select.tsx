@@ -264,6 +264,7 @@ const Select = (baseprops: SelectProps) => {
         mode={mode}
         value={searchValue}
         options={allLeaves}
+        open={open}
         disabled={disabled}
         loading={loading}
         selectedKeys={mergedValue}

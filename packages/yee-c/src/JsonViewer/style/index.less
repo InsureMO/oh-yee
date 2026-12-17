@@ -33,13 +33,28 @@
     color: var(--yee-json-null-color);
   }
 
+  &-undefined {
+    color: var(--yee-json-undefined-color);
+  }
+
   &-brace,
   &-bracket {
     color: var(--yee-json-brace-color);
     font-weight: bold;
+
+    &-leaf {
+      cursor: pointer;
+    }
+  }
+
+  // Toggle elements (role="button" spans) are the only interactive parts;
+  // the container itself must not advertise clickability.
+  [role='button'] {
+    cursor: pointer;
   }
 
   &-comma {
+    display: inline-block;
     align-self: end;
     color: var(--yee-json-comma-color);
     font-weight: 800;
@@ -61,7 +76,6 @@
 
   &-collapsible {
     display: inline-block;
-    cursor: pointer;
   }
 
   &-brace-leaf,
@@ -78,5 +92,41 @@
   &-property {
     display: flex;
     line-height: var(--yee-json-item-line-height);
+  }
+
+  // -------- line-number shell (showLineNumbers) --------
+  // Gutter cells are absolutely positioned against the relative -view root,
+  // so numbers and arrows stay flush-left while the tree content indents.
+  &-view-lines {
+    padding-left: var(--yee-json-gutter-width, 56px);
+  }
+
+  // A primitive root has no -view wrapper; the row anchors its own gutter.
+  &-has-gutter {
+    position: relative;
+    padding-left: var(--yee-json-gutter-width, 56px);
+  }
+
+  &-lineno {
+    position: absolute;
+    left: 0;
+    width: var(--yee-json-lineno-width, 32px);
+    text-align: right;
+    color: var(--yee-json-lineno-color, var(--yee-color-text-description));
+    user-select: none;
+  }
+
+  &-arrow {
+    position: absolute;
+    left: var(--yee-json-lineno-width, 32px);
+    display: inline-flex;
+    align-items: center;
+    color: var(--yee-json-arrow-color, var(--yee-color-text-description));
+    cursor: pointer;
+    user-select: none;
+  }
+
+  &-arrow:hover {
+    color: var(--yee-json-arrow-hover-color, var(--yee-color-text));
   }
 }

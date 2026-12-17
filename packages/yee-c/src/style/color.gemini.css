@@ -137,4 +137,25 @@
 
   /* --Form-- */
   --yee-form-item-label-mb: 8px;
+
+  --yee-json-view-color: #333333;
+  --yee-json-key-color: #92278f;
+  --yee-json-string-color: #3ab54a;
+  --yee-json-number-color: #25aae2;
+  --yee-json-boolean-color: #f98280;
+  --yee-json-null-color: #f1592a;
+  --yee-json-brace-color: #333333;
+  --yee-json-comma-color: #333333;
+  --yee-json-collapsed-color: #666666;
+  --yee-json-undefined-color: var(--yee-json-null-color);
+  --yee-json-object-color-0: #b09a66;
+  --yee-json-object-color-1: #c678dd;
+  --yee-json-object-color-2: #56b6c2;
+  --yee-json-object-color-3: #e06c75;
+  --yee-json-object-color-4: #56b6c2;
+  --yee-json-array-color-0: #d19a66;
+  --yee-json-array-color-1: #c678dd;
+  --yee-json-array-color-2: #56b6c2;
+  --yee-json-array-color-3: #e06c75;
+  --yee-json-array-color-4: #56b6c2;
 }

@@ -1353,4 +1353,16 @@
   --yee-treeselect-dropdown-bg-color: var(--yee-tree-select-dropdown-bg-color);
 
   /* deprecated-aliases:end */
+
+  --yee-json-undefined-color: var(--yee-json-null-color);
+  --yee-json-object-color-0: #b09a66;
+  --yee-json-object-color-1: #c678dd;
+  --yee-json-object-color-2: #56b6c2;
+  --yee-json-object-color-3: #e06c75;
+  --yee-json-object-color-4: #56b6c2;
+  --yee-json-array-color-0: #d19a66;
+  --yee-json-array-color-1: #c678dd;
+  --yee-json-array-color-2: #56b6c2;
+  --yee-json-array-color-3: #e06c75;
+  --yee-json-array-color-4: #56b6c2;
 }

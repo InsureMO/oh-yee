@@ -539,23 +539,23 @@
 
   /* --JsonViewer-- */
 
-  --yee-json-view-color: #333;
+  --yee-json-view-color: #d8d8d8;
 
-  --yee-json-key-color: #92278f;
+  --yee-json-key-color: #e06c75;
 
-  --yee-json-string-color: #3ab54a;
+  --yee-json-string-color: #89c379;
 
-  --yee-json-number-color: #25aae2;
+  --yee-json-number-color: #d19a66;
 
-  --yee-json-boolean-color: #f98280;
+  --yee-json-boolean-color: #d19a54;
 
-  --yee-json-null-color: #f1592a;
+  --yee-json-null-color: #d19a66;
 
-  --yee-json-brace-color: #333;
+  --yee-json-brace-color: #d8d8d8;
 
-  --yee-json-comma-color: #333;
+  --yee-json-comma-color: #d8d8d8;
 
-  --yee-json-collapsed-color: #666;
+  --yee-json-collapsed-color: #999999;
 
   /* --Textarea-- */
 
@@ -1208,4 +1208,16 @@
   --yee-descriptions-border-color: var(--yee-color-split);
 
   --yee-descriptions-bordered-label-bg: var(--yee-color-fill-quaternary);
+
+  --yee-json-undefined-color: var(--yee-json-null-color);
+  --yee-json-object-color-0: #b09a66;
+  --yee-json-object-color-1: #c678dd;
+  --yee-json-object-color-2: #56b6c2;
+  --yee-json-object-color-3: #e06c75;
+  --yee-json-object-color-4: #56b6c2;
+  --yee-json-array-color-0: #d19a66;
+  --yee-json-array-color-1: #c678dd;
+  --yee-json-array-color-2: #56b6c2;
+  --yee-json-array-color-3: #e06c75;
+  --yee-json-array-color-4: #56b6c2;
 }

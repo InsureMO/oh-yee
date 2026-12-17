@@ -5,6 +5,7 @@ export type JsonValue =
   | number
   | boolean
   | null
+  | undefined
   | JsonValue[]
   | { [key: string]: JsonValue };
 
@@ -26,7 +27,27 @@ export interface JsonViewerProps extends DataAttributeProps {
    */
   style?: React.CSSProperties;
   /**
-   * Custom colors
+   * Render a code-editor-style gutter on the left: static line numbers
+   * (numbered as if fully expanded, so they stay stable while collapsing)
+   * plus an expand/collapse arrow next to the start line of every
+   * collapsible node.
+   * @default false
+   */
+  showLineNumbers?: boolean;
+  /**
+   * Collapse the root node initially. Child nodes stay unrendered until
+   * the root is expanded.
+   * @default false
+   */
+  defaultCollapsed?: boolean;
+  /**
+   * Expand nodes up to this depth (0-based); nodes at or beyond it start
+   * collapsed. Leave undefined to expand everything.
+   */
+  expandDepth?: number;
+  /**
+   * Custom colors. Scalar keys override the theme tokens; `object` and
+   * `array` accept up to five colors that cycle by depth.
    */
   colors?: {
     key?: string;
@@ -38,6 +59,12 @@ export interface JsonViewerProps extends DataAttributeProps {
     null?: string;
     undefined?: string;
   };
+}
+
+/** Static line range of a node: start line and close-bracket line (1-based). */
+export interface LineInfo {
+  start: number;
+  end: number;
 }
 
 export interface InternalJsonViewer extends JsonViewerProps {
@@ -53,4 +80,13 @@ export interface InternalJsonViewer extends JsonViewerProps {
    * Whether it is the last item
    */
   latest?: boolean;
+  /**
+   * Internal path of the current node (used to look up its line info)
+   */
+  jsonPath?: string;
+  /**
+   * Precomputed line map shared by the whole tree (root computes, children
+   * receive)
+   */
+  lineMap?: Map<string, LineInfo>;
 }
