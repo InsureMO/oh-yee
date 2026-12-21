@@ -1,5 +1,11 @@
 # @rainbow-oh/yee-c
 
+## 0.17.0
+
+### Minor Changes
+
+- feat: add Empty and Result components with demos and tests
+
 ## 0.16.5
 
 ### Patch Changes
