@@ -53,6 +53,11 @@ export interface LocaleEllipsis {
   collapse: string; // "Collapse"
 }
 
+// Empty component
+export interface LocaleEmpty {
+  description: string; // "No data"
+}
+
 // Transfer component
 export interface LocaleTransfer {
   searchPlaceholder: string; // "Search"
@@ -149,6 +154,7 @@ export interface Locale {
   select: LocaleSelect;
   input: LocaleInput;
   ellipsis: LocaleEllipsis;
+  empty: LocaleEmpty;
   transfer: LocaleTransfer;
   weekpicker: LocaleWeekPicker;
   table: LocaleTable;

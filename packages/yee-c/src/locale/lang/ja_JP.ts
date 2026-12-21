@@ -82,6 +82,10 @@ const locale: Locale = {
     collapse: '折りたたむ',
   },
 
+  empty: {
+    description: 'データなし',
+  },
+
   transfer: {
     searchPlaceholder: '検索',
   },

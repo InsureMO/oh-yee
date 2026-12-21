@@ -53,6 +53,7 @@ GlobalCtxType contains configuration for all components. Here are some examples:
 | drawer | [DrawerProps](/components/drawer) | Drawer component configuration |
 | dropdown | [DropdownProps](/components/dropdown) | Dropdown component configuration |
 | email | [EmailProps](/components/input) | Email component configuration |
+| empty | [EmptyProps](/components/empty) | Empty component configuration |
 | errorboundary | [ErrorBoundaryProps](/components/error-boundary) | ErrorBoundary component configuration |
 | form | [FormProps](/components/form) | Form component configuration |
 | floatbutton | [FloatButtonProps](/components/float-button) | FloatButton component configuration |
@@ -71,6 +72,7 @@ GlobalCtxType contains configuration for all components. Here are some examples:
 | radio | [RadioProps](/components/radio) | Radio component configuration |
 | radiogroup | [RadioGroupProps](/components/radio) | RadioGroup component configuration |
 | rate | [RateProps](/components/rate) | Rate component configuration |
+| result | [ResultProps](/components/result) | Result component configuration |
 | search | [SearchProps](/components/search) | Search component configuration |
 | select | [SelectProps](/components/select) | Select component configuration |
 | segmented | [SegmentedProps](/components/segmented) | Segmented component configuration |

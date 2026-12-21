@@ -82,6 +82,10 @@ const locale: Locale = {
     collapse: 'Collapse',
   },
 
+  empty: {
+    description: 'No Data',
+  },
+
   transfer: {
     searchPlaceholder: 'Search',
   },

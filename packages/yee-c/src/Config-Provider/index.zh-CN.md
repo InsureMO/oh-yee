@@ -53,6 +53,7 @@ GlobalCtxType 包含所有组件的配置。以下是一些示例：
 | drawer | [DrawerProps](/components/drawer) | Drawer 组件配置 |
 | dropdown | [DropdownProps](/components/dropdown) | Dropdown 组件配置 |
 | email | [EmailProps](/components/input) | Email 组件配置 |
+| empty | [EmptyProps](/components/empty) | Empty 组件配置 |
 | errorboundary | [ErrorBoundaryProps](/components/error-boundary) | ErrorBoundary 组件配置 |
 | form | [FormProps](/components/form) | Form 组件配置 |
 | floatbutton | [FloatButtonProps](/components/float-button) | FloatButton 组件配置 |
@@ -71,6 +72,7 @@ GlobalCtxType 包含所有组件的配置。以下是一些示例：
 | radio | [RadioProps](/components/radio) | Radio 组件配置 |
 | radiogroup | [RadioGroupProps](/components/radio) | RadioGroup 组件配置 |
 | rate | [RateProps](/components/rate) | Rate 组件配置 |
+| result | [ResultProps](/components/result) | Result 组件配置 |
 | search | [SearchProps](/components/search) | Search 组件配置 |
 | select | [SelectProps](/components/select) | Select 组件配置 |
 | segmented | [SegmentedProps](/components/segmented) | Segmented 组件配置 |

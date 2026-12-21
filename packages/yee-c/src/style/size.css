@@ -335,6 +335,13 @@
   --yee-drawer-title-font-size: 18px;
   --yee-drawer-footer-padding: 16px 24px;
 
+  /* --Empty-- */
+  --yee-empty-padding: 32px 0;
+  --yee-empty-image-width: 96px;
+  --yee-empty-image-margin-bottom: 8px;
+  --yee-empty-description-font-size: 14px;
+  --yee-empty-footer-margin-top: 16px;
+
   /* --Field-- */
   --yee-field-gap: 8px;
   --yee-field-content-padding-bottom: 24px;
@@ -566,6 +573,18 @@
   --yee-rate-star-first-hover-width: 10px;
   --yee-rate-star-first-width: 12px;
   --yee-rate-star-icon-size: 20px;
+
+  /* --Result-- */
+  --yee-result-padding: 48px 24px;
+  --yee-result-icon-size: 72px;
+  --yee-result-icon-margin-bottom: 24px;
+  --yee-result-icon-glyph-color: #fff;
+  --yee-result-title-font-size: 24px;
+  --yee-result-subtitle-font-size: 14px;
+  --yee-result-subtitle-margin-top: 8px;
+  --yee-result-extra-margin-top: 32px;
+  --yee-result-content-margin-top: 24px;
+  --yee-result-code-font-size: 56px;
 
   /* --Search-- */
   --yee-search-padding: 4px 11px;

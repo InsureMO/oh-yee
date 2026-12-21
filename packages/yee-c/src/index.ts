@@ -31,6 +31,8 @@ export * from './Drawer';
 export { default as Drawer } from './Drawer';
 export * from './Dropdown';
 export { default as Dropdown } from './Dropdown';
+export * from './Empty';
+export { default as Empty } from './Empty';
 export * from './ErrorBoundary';
 export { default as ErrorBoundary } from './ErrorBoundary';
 export * from './FloatButton';
@@ -92,6 +94,8 @@ export * from './Popconfirm';
 export { default as Popconfirm } from './Popconfirm';
 export * from './Rate';
 export { default as Rate } from './Rate';
+export * from './Result';
+export { default as Result } from './Result';
 
 export * from './Slider';
 export { default as Slider } from './Slider';

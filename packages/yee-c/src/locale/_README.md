@@ -247,6 +247,7 @@ getLocaleLabel('en_US'); // => "English"
 - ✅ Modal - 对话框（新增）
 - ✅ Popconfirm - 气泡确认框（新增）
 - ✅ Form - 表单（新增）
+- ✅ Empty - 空状态
 
 ## 🌐 内置语言
 

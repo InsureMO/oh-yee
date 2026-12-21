@@ -73,6 +73,10 @@ const locale: Locale = {
     collapse: '收起',
   },
 
+  empty: {
+    description: '暂无数据',
+  },
+
   transfer: {
     searchPlaceholder: '搜索',
   },
