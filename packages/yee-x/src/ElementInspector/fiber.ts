@@ -126,6 +126,16 @@ function resolveFramePath(pathname: string, projectRoot?: string): string {
 }
 
 /**
+ * Dev-server *build artifacts* are not real source modules: in bundled dev
+ * setups (umi/dumi and CRA single-file bundles, Next chunk output, webpack HMR
+ * updates) every app frame points into the same bundle file, so a harvested
+ * path could never open in an editor. Skip such frames and degrade to no
+ * source info instead of harvesting something unusable.
+ */
+const BUILD_ARTIFACT_RE =
+  /(?:^|\/)(?:umi(?:@[a-z0-9.-]+)?|bundle)\.js$|\/_next\/|\.hot-update\.js$/i;
+
+/**
  * React 19 dropped the per-fiber `_debugSource` object and instead stores
  * source info as an Error stack on `_debugStack`, captured at element creation.
  * Parse the first frame that resolves to an application source file. Returns
@@ -165,6 +175,9 @@ function parseStackSource(
     }
     // Only application source — skip React internals and bundled deps.
     if (!/\.[tj]sx?$/.test(path) || path.includes('/node_modules/')) {
+      continue;
+    }
+    if (BUILD_ARTIFACT_RE.test(path)) {
       continue;
     }
     return {
@@ -242,20 +255,23 @@ export interface HarvestOptions {
    * restores the absolute path `vscode://file/…` openers need. Omit to leave
    * stack-derived paths server-relative.
    *
-   * Not needed when the consuming app installs the ElementInspector source
-   * plugin (which injects original source coordinates as `data-inspector-*`
-   * attributes) — the dataset path is already accurate and preferred.
+   * Not needed when the app injects original source coordinates as
+   * `data-inspector-*` attributes via its own compile-time build step — the
+   * dataset path is already accurate and preferred.
    */
   projectRoot?: string;
 }
 
 /**
- * Read source coordinates injected at compile time by the ElementInspector
- * Vite plugin (`data-inspector-path/line/column`). This is the most accurate
- * source — original lines, no transform offset, no sourcemap needed, and the
- * path is absolute so editor openers (`vscode://file/…`) work without a
- * `projectRoot` or `code`-in-PATH. Returns `undefined` when the plugin isn't
- * installed (the boundary element carries no `data-inspector-path`).
+ * Read source coordinates injected at compile time onto JSX elements
+ * (`data-inspector-path/line/column` attributes — the contract a source-
+ * injection build step, e.g. a small Vite/babel plugin the consuming app
+ * wires up, is expected to provide). This is the most accurate source —
+ * original lines, no transform offset, no sourcemap needed, and the path is
+ * used verbatim, so stamping absolute paths lets editor openers
+ * (`vscode://file/…`) work without a `projectRoot`. Returns `undefined` when
+ * no injection step is present (the boundary element carries no
+ * `data-inspector-path`).
  */
 function readDatasetSource(boundary: HTMLElement): SourceLocation | undefined {
   const { inspectorPath, inspectorLine, inspectorColumn } = boundary.dataset;

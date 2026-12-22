@@ -29,7 +29,7 @@ toc: 'content'
 
 - 建议在应用根节点包一层 `<ElementInspector>`，开发期常驻。
 - 想在 prod 构建中彻底移除，可在消费侧条件渲染：`{process.env.NODE_ENV !== 'production' && <ElementInspector>}`。
-- 若源码位置（`Location`）缺失，通常是目标 app 的 dev 构建未开启 JSX source；标准 Vite / Next / CRA dev 默认都开。
+- 若源码位置（`Location`）缺失，通常是目标 app 的 dev server 只输出打包产物而非逐模块源码地址（umi/dumi、CRA 单文件 bundle、Next chunks、webpack HMR 都是此类）——React 19 的调用栈兜底解析不到真实源文件时会诚实降级为仅 selector。Vite 系 dev server 暴露真实源码路径、开箱即用；打包型 dev 想要源码定位，可自建编译时注入步骤（往 JSX 元素打 `data-inspector-path/line/column` 属性）。
 - **React 19 + Jump to source**：React 19 的源码栈只带 dev-server URL（`/src/x.tsx`），需传 `projectRoot`（应用绝对根目录）才能拼出 `vscode://file/…` 能打开的绝对路径。未传时路径保持 server-relative（复制功能仍可用，编辑器跳转可能失效）。
 
 ## API

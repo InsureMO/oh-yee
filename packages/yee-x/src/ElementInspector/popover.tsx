@@ -40,11 +40,32 @@ const PickerPopover: React.FC<PickerPopoverProps> = ({
   onClose,
 }) => {
   const popoverRef = React.useRef<HTMLDivElement | null>(null);
+  const closeTimerRef = React.useRef<number | null>(null);
   const [position, setPosition] = React.useState<{
     top: number;
     left: number;
   } | null>(null);
   const [status, setStatus] = React.useState<CopyStatus>('idle');
+
+  // The instance persists across picks (`picked ? <Popover/> : null` sits at
+  // the same tree position, so React re-renders instead of remounting) — a new
+  // pick must reset the copied state and clear any pending auto-close from the
+  // previous pick, or the stale timer would close the NEW popover.
+  React.useEffect(() => {
+    setStatus('idle');
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }, [info]);
+
+  React.useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
 
   const measure = React.useCallback(() => {
     const node = popoverRef.current;
@@ -96,7 +117,10 @@ const PickerPopover: React.FC<PickerPopoverProps> = ({
     copyToClipboard(prompt).then((ok) => {
       if (ok) {
         setStatus('copied');
-        window.setTimeout(onClose, AUTO_CLOSE_MS);
+        if (closeTimerRef.current !== null) {
+          window.clearTimeout(closeTimerRef.current);
+        }
+        closeTimerRef.current = window.setTimeout(onClose, AUTO_CLOSE_MS);
       } else {
         setStatus('failed');
       }

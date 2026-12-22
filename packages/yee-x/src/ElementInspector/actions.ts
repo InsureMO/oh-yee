@@ -44,8 +44,9 @@ export function openInVSCode(info: ElementInfo): void {
 /**
  * Open the element's source via the running Vite dev server's
  * `/__open-in-editor` middleware. This is the preferred opener during dev:
- *   - it accepts the relative path injected by the ElementInspector source
- *     plugin (`src/App.tsx:10`) directly — no `projectRoot` needed;
+ *   - it accepts project-root-relative paths (`src/App.tsx:10`, the form
+ *     compile-time source injection provides) directly — no `projectRoot`
+ *     needed;
  *   - it launches whatever editor is configured for the dev server (matching
  *     the user's terminal/IDE), more reliably than a `vscode://` URL.
  *
@@ -59,14 +60,22 @@ export function openInViteDevServer(info: ElementInfo): void {
   }
   // The middleware resolves the path the same way Vite serves modules: a
   // leading slash is treated as server-root-relative, no slash as project-root-
-  // relative. The source plugin injectutes project-root-relative paths, so we
-  // pass them through unchanged.
+  // relative. Compile-time source injection stamps project-root-relative
+  // paths, so we pass them through unchanged.
   const file = location.startsWith('/') ? location.slice(1) : location;
   const url = `/__open-in-editor?file=${encodeURIComponent(file)}`;
   // Fire via fetch, not navigation — keeps the page URL / router state clean
-  // (same trick Vite's own error overlay uses). Fall back to vscode:// if the
-  // middleware is unreachable (non-Vite setup, or dev server down).
-  void fetch(url).catch(() => openInVSCode(info));
+  // (same trick Vite's own error overlay uses). Fall back to vscode:// when
+  // the middleware is unreachable (network failure) OR answers with an error
+  // (404: not a Vite server / editor launch failed) — fetch only rejects on
+  // the former, so `res.ok` covers the latter.
+  fetch(url)
+    .then((res) => {
+      if (!res.ok) {
+        openInVSCode(info);
+      }
+    })
+    .catch(() => openInVSCode(info));
 }
 
 /** Open the element's source in Cursor (`cursor://`). */
@@ -93,11 +102,11 @@ function resolveEditorOpener(
   if (editorOpener === false) {
     return undefined;
   }
-  // Default to `vscode://file/<abs>:<line>`. The source plugin injects an
-  // absolute path, so this works without `projectRoot` and without `code`
-  // being in the dev server's PATH (unlike Vite's `/__open-in-editor`).
-  // For non-VS-Code setups pass `openInCursor`, `openInJetBrains`, or
-  // `openInViteDevServer` explicitly.
+  // Default to `vscode://file/<path>:<line>`. Compile-time source injection
+  // typically stamps absolute paths, which work here without `projectRoot`;
+  // with the React 19 stack fallback, supply `projectRoot` so `vscode://`
+  // URLs resolve. For non-VS-Code setups pass `openInCursor`,
+  // `openInJetBrains`, or `openInViteDevServer` explicitly.
   return editorOpener ?? openInVSCode;
 }
 

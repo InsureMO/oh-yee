@@ -54,8 +54,13 @@ at the code to change.
   development.
 - To strip it completely from production, conditionally render on the consumer
   side: `{process.env.NODE_ENV !== 'production' && <ElementInspector>}`.
-- If `Location` is missing from the prompt, the target app's dev build likely
-  does not enable JSX source — standard Vite / Next / CRA dev do so by default.
+- If `Location` is missing from the prompt, the target app's dev server only
+  serves bundled output rather than per-module source URLs (umi/dumi and CRA
+  single-file bundles, Next chunks, webpack HMR updates all fall here) — the
+  React 19 stack fallback then honestly degrades to selector-only. Vite-style
+  dev servers expose real source paths and work out of the box; for bundled
+  setups, wire a compile-time source-injection step (stamping
+  `data-inspector-path/line/column` attributes onto JSX elements).
 - **React 19 + Jump to source**: React 19's source stack only carries the
   dev-server URL (`/src/x.tsx`), so pass `projectRoot` (your app's absolute root)
   to reconstruct the absolute path `vscode://file/…` openers need. Without it

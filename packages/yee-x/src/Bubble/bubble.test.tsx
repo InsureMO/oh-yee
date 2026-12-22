@@ -30,7 +30,7 @@ describe('Bubble', () => {
           { role: 'a', content: 'one' },
           { role: 'a', content: 'two' },
         ]}
-        roles={{ a: { placement: 'start' } }}
+        roles={{ a: { role: 'a', placement: 'start' } }}
       />,
     );
     const bubbles = container.querySelectorAll('.yee-bubble');

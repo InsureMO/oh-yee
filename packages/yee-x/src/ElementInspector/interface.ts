@@ -19,7 +19,9 @@ export interface ElementInfo {
   /**
    * Source file of the region's markup. Only present in dev builds. The form
    * depends on how the source was resolved:
-   *   - **Source plugin installed** (preferred): project-root-relative path
+   *   - **Compile-time injection** (preferred): when the app stamps
+   *     `data-inspector-*` attributes onto JSX elements via its own build step
+   *     (a small Vite/babel plugin), the project-root-relative path
    *     (`src/App.tsx`), with the matching original {@link lineNumber}.
    *   - React ≤18 (`_debugSource`): absolute on-disk path.
    *   - React 19+ (`_debugStack` parse): server-relative URL (`/src/x.tsx`),
@@ -32,8 +34,8 @@ export interface ElementInfo {
   lineNumber?: number;
   /**
    * Source column number (1-based) corresponding to {@link fileName}. Only
-   * populated when the consuming app installs the ElementInspector source
-   * plugin (dataset path); fallback sources don't carry it.
+   * populated with compile-time injection (the `data-inspector-column`
+   * dataset path); fallback sources don't carry it.
    */
   columnNumber?: number;
   /**
@@ -137,22 +139,21 @@ export interface ElementInspectorProps {
   menuItems?: (info: ElementInfo) => InspectorMenuItem[];
   /**
    * Override the "Jump to source" action used by the default menu items.
-   * Defaults to {@link openInViteDevServer} — the running Vite dev server's
-   * `/__open-in-editor` middleware, which launches the editor configured for
-   * the dev server and accepts project-root-relative paths directly. For a
-   * non-Vite setup, pass `openInVSCode` / `openInCursor` / `openInJetBrains`,
-   * or `false` to drop the item entirely.
+   * Defaults to {@link openInVSCode} (`vscode://file/<path>:<line>`). For a
+   * Vite setup prefer {@link openInViteDevServer} — the running dev server
+   * launches whichever editor it is configured for and accepts
+   * project-root-relative paths directly. Also available: `openInCursor` /
+   * `openInJetBrains`, or `false` to drop the item entirely.
    */
   editorOpener?: ((info: ElementInfo) => void) | false;
   /**
    * Absolute filesystem root of the consuming app, e.g.
    * `/Users/me/projects/my-app`. Only relevant for the React 19 fallback path
-   * (when the consuming app does NOT install the ElementInspector source
-   * plugin): React 19 stores source info as a debug stack whose frames only
-   * carry the dev-server URL (`/src/x.tsx`), so we re-join it with
-   * `projectRoot` to recover an absolute path. With the source plugin
-   * installed (preferred), source coordinates are already accurate and this
-   * prop is unnecessary.
+   * (when the app has no compile-time source injection): React 19 stores
+   * source info as a debug stack whose frames only carry the dev-server URL
+   * (`/src/x.tsx`), so we re-join it with `projectRoot` to recover an absolute
+   * path. With compile-time injection (preferred), source coordinates are
+   * already accurate and this prop is unnecessary.
    */
   projectRoot?: string;
   /**

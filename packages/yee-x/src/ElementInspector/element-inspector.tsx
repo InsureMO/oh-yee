@@ -46,7 +46,10 @@ function matchShortcut(event: KeyboardEvent, combo: string): boolean {
   if (event.altKey !== want.alt) return false;
   if (event.shiftKey !== want.shift) return false;
   if (event.metaKey !== want.meta) return false;
-  return event.key.toLowerCase() === key;
+  if (event.key.toLowerCase() === key) return true;
+  // macOS Alt-combos are dead keys (Option+E reports key '´'); fall back to
+  // the physical code so the default Alt+E keeps working there.
+  return event.code.toLowerCase() === `key${key}`;
 }
 
 function isTypingTarget(target: EventTarget | null): boolean {
@@ -114,6 +117,16 @@ const ElementInspector: React.FC<ElementInspectorProps> = (props) => {
     },
     [isControlled, onActiveChange],
   );
+
+  // Deactivating dismisses any open popover / context menu — otherwise the
+  // popover would linger with no way to close it (its Escape path requires
+  // `active`).
+  React.useEffect(() => {
+    if (!active) {
+      setPicked(null);
+      setMenu(null);
+    }
+  }, [active]);
 
   const handlePick = React.useCallback(
     (info: ElementInfo) => {
