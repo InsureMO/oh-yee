@@ -1,5 +1,20 @@
 # @rainbow-oh/yee-x
 
+## 0.8.3
+
+### Patch Changes
+
+- fix(ElementInspector): dev 体验修复
+  - macOS 下默认快捷键 Alt+E 失效（Option 组合键是死键，增加 event.code 兜底）
+  - 复制后自动关闭的残留定时器会误关下一次拾取的 popover；复制状态残留到新 popover
+  - 取消激活后 popover 无法关闭（激活关闭时同步清空 popover/右键菜单）
+  - openInViteDevServer 在中间件 404/500 时不再静默失败，回落 vscode://
+  - React 19 栈帧解析跳过 dev server 打包产物（umi.js/bundle.js/Next chunks/HMR），不再产出打不开的跳转路径（此前 dumi 站点 Jump to source 会报 path does not exist）
+  - 修正 editorOpener JSDoc 与实现不一致、移除对不存在的 source plugin 的引用；补充中文文档源码定位说明
+  - 新增 element-inspector.test.tsx：23 个用例覆盖纯函数层与组件交互（快捷键、Escape 分级回退、拾取、右键菜单、stale timer 回归等）
+
+- feat: update ElementInspector and related components with improved functionality and tests
+
 ## 0.8.2
 
 ### Patch Changes
