@@ -1,5 +1,11 @@
 # @rainbow-oh/yee-c
 
+## 0.17.1
+
+### Patch Changes
+
+- feat: add development guidelines and improve component styles and functionality
+
 ## 0.17.0
 
 ### Minor Changes
