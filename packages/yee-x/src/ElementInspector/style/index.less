@@ -16,8 +16,9 @@
 
 @{pls} {
   &-toggle {
-    transition:
-      box-shadow var(--yee-motion-duration-normal, @yee-motion-duration-normal)
+    z-index: 999999;
+    transition: box-shadow
+        var(--yee-motion-duration-normal, @yee-motion-duration-normal)
         var(--yee-motion-ease-out, @yee-motion-ease-out),
       background-color
         var(--yee-motion-duration-fast, @yee-motion-duration-fast)
@@ -42,7 +43,8 @@
     background-color: rgba(22, 119, 255, 8%);
     pointer-events: none;
     opacity: 0;
-    transition: opacity var(--yee-motion-duration-fast, @yee-motion-duration-fast)
+    transition: opacity
+      var(--yee-motion-duration-fast, @yee-motion-duration-fast)
       var(--yee-motion-ease-out, @yee-motion-ease-out);
     will-change: transform, width, height;
   }
@@ -136,8 +138,7 @@
     border-radius: 8px;
     cursor: pointer;
     user-select: none;
-    transition:
-      background-color
+    transition: background-color
         var(--yee-motion-duration-fast, @yee-motion-duration-fast)
         var(--yee-motion-ease-out, @yee-motion-ease-out),
       color var(--yee-motion-duration-fast, @yee-motion-duration-fast)

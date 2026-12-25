@@ -36,6 +36,12 @@
       "require": "./dist/cjs/index.js",
       "default": "./dist/esm/index.js"
     },
+    "./element-inspector-source-location-plugin": {
+      "types": "./dist/esm/ElementInspector/source-location-plugin.d.ts",
+      "import": "./dist/esm/ElementInspector/source-location-plugin.js",
+      "require": "./dist/cjs/ElementInspector/source-location-plugin.js",
+      "default": "./dist/esm/ElementInspector/source-location-plugin.js"
+    },
     "./umd/*": "./dist/umd/*"
   },
   "main": "./dist/cjs/index.js",

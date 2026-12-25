@@ -263,14 +263,33 @@ export interface HarvestOptions {
 }
 
 /**
+ * Find the nearest element carrying injected source coordinates — the element
+ * itself first, then ancestors (up to {@link MAX_WALK}). Elements whose code
+ * was excluded from source injection (e.g. library internals) therefore
+ * resolve to the nearest stamped application ancestor, which is the code the
+ * user is most likely looking for.
+ */
+function findSourceStampedBoundary(element: HTMLElement): HTMLElement | null {
+  let node: HTMLElement | null = element;
+  let depth = 0;
+  while (node && depth < MAX_WALK) {
+    if (node.dataset && node.dataset.inspectorPath) {
+      return node;
+    }
+    node = node.parentElement;
+    depth += 1;
+  }
+  return null;
+}
+
+/**
  * Read source coordinates injected at compile time onto JSX elements
- * (`data-inspector-path/line/column` attributes — the contract a source-
- * injection build step, e.g. a small Vite/babel plugin the consuming app
- * wires up, is expected to provide). This is the most accurate source —
- * original lines, no transform offset, no sourcemap needed, and the path is
- * used verbatim, so stamping absolute paths lets editor openers
- * (`vscode://file/…`) work without a `projectRoot`. Returns `undefined` when
- * no injection step is present (the boundary element carries no
+ * (`data-inspector-path/line/column` attributes — stamped by the shipped
+ * `elementInspectorSourceLocationPlugin` Vite plugin, or any build step that
+ * follows the same contract). This is the most accurate source — original
+ * lines/columns, no transform offset, and the path is absolute so editor
+ * openers (`vscode://file/…`) work without a `projectRoot`. Returns
+ * `undefined` when no injection is present (no element in the chain carries
  * `data-inspector-path`).
  */
 function readDatasetSource(boundary: HTMLElement): SourceLocation | undefined {
@@ -294,7 +313,9 @@ function readDatasetSource(boundary: HTMLElement): SourceLocation | undefined {
  * field that cannot be resolved is left `undefined`.
  *
  * Source resolution is a three-tier fallback:
- *   1. `data-inspector-*` dataset (compile-time injected, most accurate)
+ *   1. `data-inspector-*` dataset (compile-time injected by
+ *      `elementInspectorSourceLocationPlugin`, most accurate) — read from the
+ *      boundary itself, else the nearest stamped ancestor
  *   2. React 19 `fiber._debugStack` (Error-stack parse; server-relative path)
  *   3. React ≤18 `fiber._debugSource`
  */
@@ -303,8 +324,12 @@ export function harvest(
   options: HarvestOptions = {},
 ): ElementInfo {
   const testId = boundary.getAttribute('data-testid') ?? undefined;
+  // Prefer injected coordinates: the boundary itself first, then the nearest
+  // stamped ancestor (an unstamped library element redirects to the app code
+  // that rendered it). Fiber-stack fallback keeps working without injection.
+  const stamped = findSourceStampedBoundary(boundary);
   const source =
-    readDatasetSource(boundary) ??
+    (stamped ? readDatasetSource(stamped) : undefined) ??
     readSource(getFiber(boundary), options.projectRoot);
   const owner = findOwningComponent(getFiber(boundary));
   const componentName = owner

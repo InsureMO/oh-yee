@@ -55,6 +55,36 @@ describe('harvest', () => {
     expect(info.columnNumber).toBe(3);
   });
 
+  it('falls back to the nearest stamped ancestor for injected coordinates', () => {
+    const wrapper = document.createElement('div');
+    wrapper.setAttribute('data-inspector-path', '/Users/me/app/src/Page.tsx');
+    wrapper.setAttribute('data-inspector-line', '42');
+    wrapper.setAttribute('data-inspector-column', '9');
+    const libraryButton = document.createElement('button');
+    const icon = document.createElement('span');
+    libraryButton.appendChild(icon);
+    wrapper.appendChild(libraryButton);
+    const info = harvest(libraryButton);
+    expect(info.fileName).toBe('/Users/me/app/src/Page.tsx');
+    expect(info.lineNumber).toBe(42);
+    expect(info.columnNumber).toBe(9);
+    // selector still describes the picked boundary (tag-name fallback)
+    expect(info.selector).toBe('button');
+  });
+
+  it('prefers the element own dataset over an ancestor stamped one', () => {
+    const wrapper = document.createElement('div');
+    wrapper.setAttribute('data-inspector-path', '/app/src/Page.tsx');
+    wrapper.setAttribute('data-inspector-line', '1');
+    const el = document.createElement('span');
+    el.setAttribute('data-inspector-path', '/app/src/Other.tsx');
+    el.setAttribute('data-inspector-line', '99');
+    wrapper.appendChild(el);
+    const info = harvest(el);
+    expect(info.fileName).toBe('/app/src/Other.tsx');
+    expect(info.lineNumber).toBe(99);
+  });
+
   it('degrades gracefully on a detached element without fibers or dataset', () => {
     const el = document.createElement('section');
     el.id = 'hero';

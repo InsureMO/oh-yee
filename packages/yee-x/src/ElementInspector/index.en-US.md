@@ -54,13 +54,24 @@ at the code to change.
   development.
 - To strip it completely from production, conditionally render on the consumer
   side: `{process.env.NODE_ENV !== 'production' && <ElementInspector>}`.
-- If `Location` is missing from the prompt, the target app's dev server only
-  serves bundled output rather than per-module source URLs (umi/dumi and CRA
-  single-file bundles, Next chunks, webpack HMR updates all fall here) — the
-  React 19 stack fallback then honestly degrades to selector-only. Vite-style
-  dev servers expose real source paths and work out of the box; for bundled
-  setups, wire a compile-time source-injection step (stamping
-  `data-inspector-path/line/column` attributes onto JSX elements).
+- If `Location` is missing or jumps land imprecisely: the React 19 stack
+  fallback yields approximate transformed-module lines, and clicking a library
+  component lands in the library's own source. On Vite 7/8 +
+  `@vitejs/plugin-react` 6+ projects, wire the shipped plugin for **zero-drift**
+  original coordinates (library elements then redirect to your nearest stamped
+  application ancestor automatically):
+
+  ```ts
+  // vite.config.ts
+  import { elementInspectorSourceLocationPlugin } from '@rainbow-oh/yee-x/element-inspector-source-location-plugin';
+
+  export default {
+    plugins: [
+      react(),
+      elementInspectorSourceLocationPlugin(), // pass exclude if library source is aliased into the build
+    ],
+  };
+  ```
 - **React 19 + Jump to source**: React 19's source stack only carries the
   dev-server URL (`/src/x.tsx`), so pass `projectRoot` (your app's absolute root)
   to reconstruct the absolute path `vscode://file/…` openers need. Without it

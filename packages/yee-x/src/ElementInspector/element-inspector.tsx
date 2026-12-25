@@ -78,6 +78,7 @@ const ElementInspector: React.FC<ElementInspectorProps> = (props) => {
     copiedText = 'Copied',
     theme = 'light',
     className,
+    style,
     contextMenu = false,
     menuItems,
     editorOpener,
@@ -193,7 +194,7 @@ const ElementInspector: React.FC<ElementInspectorProps> = (props) => {
         aria-pressed={active}
         type={active ? 'default' : 'primary'}
         className={clsx(`${prefixCls}-toggle`, className)}
-        style={{ right: 80 }}
+        style={{ right: 80, ...style }}
         onClick={() => setActive(!active)}
         icon={<MousePointer2 size={18} />}
       />

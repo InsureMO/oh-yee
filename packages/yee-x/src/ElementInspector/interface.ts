@@ -19,10 +19,9 @@ export interface ElementInfo {
   /**
    * Source file of the region's markup. Only present in dev builds. The form
    * depends on how the source was resolved:
-   *   - **Compile-time injection** (preferred): when the app stamps
-   *     `data-inspector-*` attributes onto JSX elements via its own build step
-   *     (a small Vite/babel plugin), the project-root-relative path
-   *     (`src/App.tsx`), with the matching original {@link lineNumber}.
+   *   - **Compile-time injection** (preferred, via the shipped
+   *     `elementInspectorSourceLocationPlugin` Vite plugin): the absolute path
+   *     with the matching original {@link lineNumber} and {@link columnNumber}.
    *   - React ≤18 (`_debugSource`): absolute on-disk path.
    *   - React 19+ (`_debugStack` parse): server-relative URL (`/src/x.tsx`),
    *     absolute only when {@link ElementInspectorProps.projectRoot} is supplied.
@@ -165,6 +164,10 @@ export interface ElementInspectorProps {
    * Class name applied to the floating toggle button.
    */
   className?: string;
+  /**
+   * Style applied to the floating toggle button.
+   * **/
+  style?: React.CSSProperties;
   /**
    * Custom prefix class name.
    * @default 'yee-element-inspector'
