@@ -44,7 +44,9 @@ const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>(
       ...rest
     } = props;
 
-    const [mergedValue, setMergedValue] = useMergedState<number | string | null>(null, {
+    const [mergedValue, setMergedValue] = useMergedState<
+      number | string | null
+    >(null, {
       value,
       defaultValue,
     });
@@ -319,7 +321,10 @@ const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>(
                   )}
                   onClick={() => handleStep('up')}
                 >
-                  <ChevronUp size={12} strokeWidth={2} />
+                  <ChevronUp
+                    size={size === 'small' ? 12 : 14}
+                    strokeWidth={2.5}
+                  />
                 </span>
                 <span
                   className={clsx(
@@ -336,7 +341,10 @@ const InputNumber = forwardRef<HTMLInputElement, InputNumberProps>(
                   )}
                   onClick={() => handleStep('down')}
                 >
-                  <ChevronDown size={12} strokeWidth={2} />
+                  <ChevronDown
+                    size={size === 'small' ? 12 : 14}
+                    strokeWidth={2.5}
+                  />
                 </span>
               </span>
             )}

@@ -2,7 +2,7 @@ import { Radio, Space } from '@rainbow-oh/yee-c';
 import React, { useState } from 'react';
 
 export default () => {
-  const [value1, setValue1] = useState('a');
+  const [value1, setValue1] = useState('-1');
   const [value2, setValue2] = useState('a');
   const [value3, setValue3] = useState('a');
 
@@ -16,9 +16,9 @@ export default () => {
         buttonStyle="outline"
         toggleable
         options={[
-          { value: -1, label: 'Hangzhou' },
-          { value: -2, label: 'Shanghai' },
-          { value: -3, label: 'Beijing' },
+          { value: '-1', label: 'Hangzhou' },
+          { value: '-2', label: 'Shanghai' },
+          { value: '-3', label: 'Beijing' },
         ]}
       />
 

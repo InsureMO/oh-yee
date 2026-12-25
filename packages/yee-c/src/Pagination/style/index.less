@@ -84,13 +84,15 @@
     border-radius: var(--yee-pagination-item-border-radius);
     cursor: pointer;
 
+    &:hover {
+      color: var(--yee-pagination-item-hover-color);
+      border-color: var(--yee-pagination-item-hover-border-color);
+    }
+
     &-active {
       color: var(--yee-pagination-item-active-color);
       border-color: var(--yee-pagination-item-active-border-color);
     }
-  }
-
-  &-input {
   }
 
   &-size-changer {
@@ -132,7 +134,7 @@
   // 简洁模式
   &-simple {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     height: auto;
 
     .split {

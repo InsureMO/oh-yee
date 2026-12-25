@@ -52,7 +52,7 @@ const Panel: React.FC<PanelProps & { id: string | number }> = (props) => {
           transition={{ duration: 0.15 }}
           aria-hidden="true"
         >
-          <Button icon={<ChevronRight size={16} />} type="text" />
+          <Button size="small" icon={<ChevronRight size={16} />} type="text" />
         </motion.div>
         <div
           className={clsx(`${prefixCls}-title`, classNames?.title)}

@@ -58,12 +58,12 @@ const Node = <T extends Record<string, unknown> = any>(
     const expandedIcon = switcherIcon ? (
       switcherIcon[0]
     ) : (
-      <ChevronDown strokeWidth={1} />
+      <ChevronDown strokeWidth={2.5} size={18} />
     );
     const collapseIcon = switcherIcon ? (
       switcherIcon[1]
     ) : (
-      <ChevronRight strokeWidth={1} />
+      <ChevronRight strokeWidth={2.5} size={18} />
     );
     return (
       <span className={`${prefixCls}-node-switcher`}>

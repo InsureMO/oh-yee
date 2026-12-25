@@ -29,7 +29,7 @@
   --yee-color-text: #39364e;
   --yee-color-text-secondary: #68718b;
   --yee-color-text-description: #8d97ab;
-  --yee-color-text-disabled: #bcc3d4;
+  --yee-color-text-disabled: #9298a6;
   --yee-color-text-highlight: #f58220;
   --yee-color-text-auxiliary: #d6dce8;
   --yee-color-split: #eaf0f6;
@@ -390,8 +390,8 @@
   --yee-list-item-bg-hover-color: var(--yee-color-option-hover-bg);
   --yee-list-item-active-color: var(--yee-color-option-active);
   --yee-list-item-active-bg-color: var(--yee-color-option-active-bg);
-  --yee-list-bg-color: #fefefe;
-  --yee-list-bordered-border-color: #ccc;
+  --yee-list-bg-color: transparent;
+  --yee-list-bordered-border-color: var(--yee-color-split);
 
   /* --Pagination-- */
   --yee-pagination-item-border-color: var(--yee-color-border);
@@ -400,7 +400,7 @@
   --yee-pagination-itemnot-border-color: var(--yee-color-border);
   --yee-pagination-itemnot-bg-color: var(--yee-color-bg-container);
   --yee-pagination-itemnot-color: var(--yee-color-text-disabled);
-  --yee-pagination-item-hover-border-color: var(--yee-color-border);
+  --yee-pagination-item-hover-border-color: var(--yee-color-border-hover);
   --yee-pagination-item-hover-bg-color: var(--yee-color-bg-container);
   --yee-pagination-item-hover-color: var(--yee-color-primary);
   --yee-pagination-item-active-border-color: var(--yee-color-primary);
@@ -424,7 +424,7 @@
   --yee-steps-serial-done-bg-color: #eaeafd;
   --yee-steps-serial-done-border-color: var(--yee-steps-serial-done-bg-color);
   --yee-steps-step-doing-color: #fff;
-  --yee-steps-serial-doing-bg-color: #9295f5;
+  --yee-steps-serial-doing-bg-color: var(--yee-color-primary);
   --yee-steps-serial-doing-border-color: var(--yee-steps-serial-doing-bg-color);
   --yee-steps-step-undo-color: var(--yee-color-text-description);
   --yee-steps-serial-undo-bg-color: var(--yee-color-bg-fill);
