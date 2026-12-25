@@ -1,5 +1,15 @@
 # @rainbow-oh/yee-x
 
+## 0.8.4
+
+### Patch Changes
+
+- feat(ElementInspector): 新增源码定位 Vite 插件，跳转精确到原始行列
+  - 新增 `@rainbow-oh/yee-x/element-inspector-source-location-plugin` 子路径导出（Vite 7/8 + @vitejs/plugin-react 6+）：利用 oxc JSX 转换内嵌在 `jsxDEV()` 调用里的原始源坐标，通过 `react/jsx-dev-runtime` 虚拟 shim 把 `data-inspector-path/line/column`（绝对路径 + 原始行列）写进 DOM 元素——ElementInspector 的 Jump to source / Copy location 从"转换后近似行号"升级为"零漂移精确位置"，且不再需要 `projectRoot`
+  - 点击未被标注的库组件时，harvest 自动向上找最近的已标注祖先，落回调用方的应用代码（此前会落进库源码）
+  - 支持排除项（`exclude`: 字符串子串 / 正则），workspace alias 场景可排除库源码路径
+  - 仅 dev server 生效（`apply: 'serve'`），生产构建不加载、零产物
+
 ## 0.8.3
 
 ### Patch Changes
