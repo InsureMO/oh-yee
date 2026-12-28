@@ -70,6 +70,14 @@ export interface SelectProps
    */
   allowClear?: boolean;
   /**
+   * Whether to auto select when options contain exactly one selectable item
+   * (single mode only). Applies whenever the value is empty, so it also
+   * fires after async options resolve to a single item and re-fires after
+   * the value is cleared. A disabled only-option is never auto selected
+   * @default false
+   */
+  autoSelectSingle?: boolean;
+  /**
    * Whether the dropdown is open by default
    */
   defaultOpen?: boolean;

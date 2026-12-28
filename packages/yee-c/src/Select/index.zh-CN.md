@@ -19,6 +19,7 @@ toc: 'content'
 <code src="./demo/disabled.tsx" title="禁用" description="禁用的Select"></code>
 <code src="./demo/loading.tsx" title="加载中" description="加载中的 Select，可与 disabled 组合使用"></code>
 <code src="./demo/allowClear.tsx" title="可清除" description="可清除已选值"></code>
+<code src="./demo/auto-select.tsx" title="唯一选项自动选中" description="开启 autoSelectSingle 后，options 只有一个可选项时自动选中"></code>
 <code src="./demo/multiple.tsx" title="多选" description="多选模式"></code>
 <code src="./demo/search.tsx" title="可搜索" description="可搜索的Select"></code>
 <code src="./demo/group.tsx" title="分组选项" description="选项支持分组展示：含 options 数组的 option 渲染为分组标题，其子选项为可选值"></code>
@@ -37,6 +38,7 @@ toc: 'content'
 | className | `string` | 根元素类名 | - |
 | style | `React.CSSProperties` | 根元素行内样式 | - |
 | allowClear | `boolean` | 是否显示清除按钮 | - |
+| autoSelectSingle | `boolean` | 选项只有一个（可选中）时自动选中，仅单选模式。值为空时生效：异步加载到唯一选项、或清空后都会重新自动选中；唯一选项为 disabled 时不选 | `false` |
 | defaultOpen | `boolean` | 是否默认展开下拉菜单 | - |
 | defaultValue | `string \| number \| Array<string \| number>` | 默认值 | - |
 | value | `string \| number \| Array<string \| number>` | 受控值 | - |

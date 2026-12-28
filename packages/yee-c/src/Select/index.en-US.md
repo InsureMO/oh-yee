@@ -19,6 +19,7 @@ Select component for choosing from a set of options.
 <code src="./demo/disabled.tsx" title="Disabled" description="Disabled Select"></code>
 <code src="./demo/loading.tsx" title="Loading" description="Loading Select, optionally combined with disabled"></code>
 <code src="./demo/allowClear.tsx" title="Allow Clear" description="Allow clear selected value"></code>
+<code src="./demo/auto-select.tsx" title="Auto Select Single" description="With autoSelectSingle on, the option is selected automatically when options contain exactly one item"></code>
 <code src="./demo/multiple.tsx" title="Multiple" description="Multiple selection mode"></code>
 <code src="./demo/search.tsx" title="Search" description="Searchable Select"></code>
 <code src="./demo/group.tsx" title="Grouped Options" description="Options support grouping: an option with an options array renders as a group header, and its children become selectable values"></code>
@@ -37,6 +38,7 @@ Select component for choosing from a set of options.
 | className | `string` | Root element class name | - |
 | style | `React.CSSProperties` | Root element inline style | - |
 | allowClear | `boolean` | Whether to show clear button | - |
+| autoSelectSingle | `boolean` | Auto select when options contain exactly one selectable item, single mode only. Applies whenever the value is empty: it fires after async options resolve to a single item and re-fires after clearing. A disabled only-option is never selected | `false` |
 | defaultOpen | `boolean` | Whether dropdown menu is open by default | - |
 | defaultValue | `string \| number \| Array<string \| number>` | Default value | - |
 | value | `string \| number \| Array<string \| number>` | Controlled value | - |

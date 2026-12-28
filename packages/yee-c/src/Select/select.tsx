@@ -1,6 +1,7 @@
 import React, {
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -58,6 +59,7 @@ const Select = (baseprops: SelectProps) => {
     optionFilterProp = 'label',
     disabled,
     loading,
+    autoSelectSingle,
     onChange,
     onFilter,
     virtual,
@@ -107,6 +109,41 @@ const Select = (baseprops: SelectProps) => {
   // Flat leaf options across groups — drives value lookup, the Selector's
   // display backfill and custom filtering.
   const allLeaves = useMemo(() => flattenOptions(options).leaves, [options]);
+
+  // autoSelectSingle: select the only leaf while the value is empty. The ref
+  // suppresses re-firing on every render (inline options/onChange identities
+  // change constantly); it is cleared when the user clears a previous
+  // selection so the auto-select re-applies, but not while a controlled
+  // parent keeps the value empty despite our onChange.
+  const autoSelectedRef = useRef<{ key: string | number } | null>(null);
+  const prevAutoValueRef = useRef<Array<string | number>>(mergedValue);
+  useEffect(() => {
+    if (
+      prevAutoValueRef.current.length > 0 &&
+      mergedValue.length === 0 &&
+      autoSelectedRef.current !== null
+    ) {
+      autoSelectedRef.current = null;
+    }
+    prevAutoValueRef.current = mergedValue;
+
+    if (!autoSelectSingle || !single) return;
+    if (mergedValue.length > 0) return;
+    if (allLeaves.length !== 1) return;
+    const only = allLeaves[0];
+    if (only.disabled) return;
+    if (autoSelectedRef.current?.key === only.value) return;
+    autoSelectedRef.current = { key: only.value };
+    setMergedValue([only.value]);
+    onChange?.(only.value, only);
+  }, [
+    autoSelectSingle,
+    single,
+    allLeaves,
+    mergedValue,
+    setMergedValue,
+    onChange,
+  ]);
 
   const getOptions = (keys: string | number | Array<string | number>) => {
     if (keys === '' || keys === null) {
