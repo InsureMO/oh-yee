@@ -1,5 +1,15 @@
 # @rainbow-oh/yee-c
 
+## 0.18.0
+
+### Minor Changes
+
+- feat(Select): add `autoSelectSingle` prop — when enabled and options contain exactly one selectable item (single mode only), it is selected automatically whenever the value is empty, firing `onChange`. Covers async options resolving to a single item and re-applies after clearing. Opt-in; default behavior unchanged.
+
+### Patch Changes
+
+- feat(Select): add autoSelectSingle functionality and corresponding tests
+
 ## 0.17.1
 
 ### Patch Changes
